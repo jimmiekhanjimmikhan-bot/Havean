@@ -23,6 +23,12 @@ nav a.l:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;ba
 nav a.l:hover:after,nav a.l.on:after{width:100%}
 .btn{display:inline-block;padding:12px 26px;border-radius:40px;background:var(--ac);color:#fff;border:0;font:600 .95rem inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(14,107,92,.3)}
+.btn:hover,.btn:focus-visible{background:var(--ac2);color:#16222e;box-shadow:0 10px 22px rgba(14,107,92,.24)}
+.btn.o:hover,.btn.o:focus-visible{background:var(--ac);color:#fff;border-color:var(--ac)}
+button:hover,button:focus-visible{filter:brightness(1.08)}
+.btn:active,button:active{background:#b97819;color:#fff;transform:translateY(0) scale(.97);box-shadow:0 3px 9px rgba(0,0,0,.18)}
+button{transition:background-color .2s,color .2s,transform .2s,box-shadow .2s,filter .2s}
+
 .btn.o{background:none;border:1.5px solid var(--ac);color:var(--ac)}
 @media(max-width:760px){nav a.l{display:none}nav{gap:10px}}
 main{min-height:70vh}
@@ -183,10 +189,24 @@ footer a{display:block;color:var(--mu);margin:6px 0;transition:color .2s}footer 
 <script>
 var U=null,store={};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return store[k]||null;store[k]=v}}
-function art(seed){var P=[["#f6d8a8","#e98a5b","#2f5d62"],["#cfe6ee","#7fb2c4","#0e6b5c"],["#e9dcc7","#c98f4a","#4a3f35"],["#d6ead2","#7bb27a","#26473a"],["#e3d5ee","#9b7fc0","#3b2f5c"],["#f3e0d4","#d98c6f","#5a3a34"],["#d5e4f2","#6a98c9","#223d5e"]];var c=P[seed%P.length],w=30+(seed*17)%50,h=60+(seed*29)%70,x=40+(seed*23)%80;
-var s='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="'+c[0]+'"/><circle cx="'+(60+seed*31%260)+'" cy="70" r="34" fill="#fff" opacity=".7"/><rect y="220" width="400" height="80" fill="'+c[1]+'"/>';
-for(var i=0;i<5;i++){var bh=h+(i*37+seed*11)%90,bx=x+i*(w+14)-30;s+='<rect x="'+bx+'" y="'+(230-bh)+'" width="'+w+'" height="'+bh+'" fill="'+c[2]+'" opacity="'+(.7+i*.06)+'"/>';for(var j=0;j<Math.floor(bh/26);j++)s+='<rect x="'+(bx+6)+'" y="'+(240-bh+j*26)+'" width="'+(w-12)+'" height="10" fill="'+c[0]+'" opacity=".8"/>'}
-return s+'</svg>'}
+function art(seed){
+var photos=[
+"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600585154526-990dceb4db0d?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=1000&q=85",
+"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+];
+var url=photos[Math.abs(seed)%photos.length];
+return '<img src="'+url+'" alt="Real estate property and home interior" loading="lazy" decoding="async" style="width:100%;height:100%;display:block;object-fit:cover">';
+}
 document.querySelectorAll("[data-img]").forEach(function(e){e.innerHTML=art(+e.dataset.img)});
 function fill(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")}
 fill("nb",[["Riverside","Quiet streets near the water"],["Old Town","Historic homes and cafes"],["Hillcrest","Family houses with gardens"],["Central Park Row","Walkable and lively"],["Lakeview","Open views and new towers"],["Maple Grove","Green and school friendly"]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+11)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#agents">Find an agent</a></div>'});
