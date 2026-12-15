@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haven Realty | Buy, Sell or Rent</title>
+<meta name="claude:search" content="A multi-page real estate brokerage website with home, agents, neighborhoods, services and join pages, plus login, sign up and profile screens. Animated hero with drifting clouds, scroll reveals and illustrated property cards. Resembles an agent-owned brokerage marketing site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f5f1;--sf:#fff;--tx:#16222e;--mu:#5d6b78;--ac:#0e6b5c;--ac2:#e0a43a;--ln:#e2ded6;--hero:#cfe6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1519;--sf:#182027;--tx:#eef2f4;--mu:#9aa8b3;--ac:#3fc0a8;--ac2:#e8b24d;--ln:#2a343c;--hero:#1b3342;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1519;--sf:#182027;--tx:#eef2f4;--mu:#9aa8b3;--ac:#3fc0a8;--ac2:#e8b24d;--ln:#2a343c;--hero:#1b3342;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)}h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:14px}h3{font-size:1.25rem;margin-bottom:6px}
+p{color:var(--mu)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:26px;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.logo{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;margin-right:auto;color:var(--ac)}
+nav a.l{font-size:.95rem;position:relative;padding:4px 0}
+nav a.l:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ac);transition:width .25s}
+nav a.l:hover:after,nav a.l.on:after{width:100%}
+.btn{display:inline-block;padding:12px 26px;border-radius:40px;background:var(--ac);color:#fff;border:0;font:600 .95rem inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(14,107,92,.3)}
+.btn.o{background:none;border:1.5px solid var(--ac);color:var(--ac)}
+@media(max-width:760px){nav a.l{display:none}nav{gap:10px}}
+main{min-height:70vh}
+.view{display:none}.view.on{display:block;animation:pg .45s ease both}
+@keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section{padding:80px 5vw}
+.wrap{max-width:1150px;margin:0 auto}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(var(--hero),var(--bg));padding:80px 5vw 140px}
+.hero .t{position:relative;z-index:3}
+.hero h1{animation:up .7s .05s ease both}.hero p{animation:up .7s .2s ease both;margin:14px auto 26px;max-width:480px;font-size:1.15rem}.hero .btn{animation:up .7s .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.cloud{position:absolute;width:260px;height:80px;border-radius:80px;background:#fff;opacity:.75;filter:blur(2px);z-index:1;animation:drift 22s linear infinite}
+.cloud:before{content:"";position:absolute;left:40px;top:-34px;width:100px;height:100px;border-radius:50%;background:#fff}
+.cloud:after{content:"";position:absolute;left:110px;top:-20px;width:80px;height:80px;border-radius:50%;background:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cloud{background:#33505f;opacity:.5}:root:not([data-theme="light"]) .cloud:before,:root:not([data-theme="light"]) .cloud:after{background:#33505f}}
+.c1{top:12%;animation-duration:24s}.c2{top:34%;animation-duration:17s;animation-delay:-8s;transform:scale(.7)}.c3{top:56%;animation-duration:30s;animation-delay:-14s;transform:scale(1.2)}
+@keyframes drift{from{left:-320px}to{left:105%}}
+.house{position:absolute;bottom:-4px;left:50%;width:min(620px,90vw);margin-left:calc(min(620px,90vw)/-2);z-index:2;animation:rise .9s .1s cubic-bezier(.2,.8,.2,1) both,bob 5s 1s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.img{width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--ln);transition:transform .4s}
+.img svg{display:block;width:100%;height:100%;transition:transform .6s}
+.card:hover .img svg,.img:hover svg{transform:scale(1.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px 14px 22px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(0,0,0,.12)}
+.card h3,.card p,.card a.m{margin:14px 8px 0}.card a.m{display:block;color:var(--ac);font-weight:600}
+.steps{counter-reset:s;display:grid;gap:16px;margin-top:22px}
+.step{counter-increment:s;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px 22px 18px 72px;position:relative;transition:transform .25s}
+.step:hover{transform:translateX(8px)}
+.step:before{content:counter(s);position:absolute;left:20px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700}
+.band{background:var(--ac);color:#fff;text-align:center;border-radius:28px;padding:64px 24px}
+.band p{color:#e3f4ef;margin-bottom:22px}.band .btn{background:#fff;color:#0e6b5c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
+.stats b{display:block;font:700 2.6rem Georgia,serif;color:var(--ac)}
+.quote{position:relative;min-height:190px}
+.quote blockquote{position:absolute;inset:0;opacity:0;transform:translateX(30px);transition:all .5s;font-size:1.2rem;font-family:Georgia,serif}
+.quote blockquote.on{opacity:1;transform:none}
+.quote cite{display:block;margin-top:12px;font:600 .9rem Arial;color:var(--ac)}
+.dots{display:flex;gap:8px;margin-top:10px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--ln);cursor:pointer;transition:.25s}.dots i.on{background:var(--ac);width:28px;border-radius:10px}
+.agent .img{aspect-ratio:1}
+.tag{display:inline-block;font-size:.78rem;padding:3px 12px;border-radius:20px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);margin:10px 8px 0}
+.ph{padding:70px 5vw 40px;background:linear-gradient(var(--hero),var(--bg));text-align:center}
+.ph h1{font-size:clamp(2.1rem,5vw,3.4rem);animation:up .6s ease both}.ph p{animation:up .6s .15s ease both;max-width:560px;margin:10px auto 0}
+.form{max-width:440px;margin:60px auto;background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:36px;animation:up .55s ease both}
+.form h2{font-size:2rem}
+label{display:block;font-size:.85rem;font-weight:600;margin:16px 0 6px}
+input,select{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.form .btn{width:100%;margin-top:24px}
+.msg{color:#c0392b;font-size:.88rem;margin-top:12px;min-height:1.2em}
+.sw{text-align:center;margin-top:18px;font-size:.92rem;color:var(--mu)}.sw a{color:var(--ac);font-weight:600}
+.pf{display:grid;grid-template-columns:260px 1fr;gap:30px;max-width:1000px;margin:50px auto;padding:0 5vw}
+@media(max-width:760px){.pf{grid-template-columns:1fr}}
+.av{width:120px;height:120px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 2.6rem Georgia;margin:0 auto 14px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:28px;animation:up .55s ease both}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ln)}.row:last-child{border:0}
+footer{background:var(--sf);border-top:1px solid var(--ln);padding:50px 5vw 30px;margin-top:40px}
+footer .g{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;max-width:1150px;margin:0 auto}
+footer a{display:block;color:var(--mu);margin:6px 0;transition:color .2s}footer a:hover{color:var(--ac)}
+.cp{text-align:center;color:var(--mu);font-size:.85rem;margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#home">HAVEN</a>
+<a class="l" href="#neighborhoods">Neighborhoods</a><a class="l" href="#agents">Agents</a><a class="l" href="#services">Services</a><a class="l" href="#join">Join</a>
+<span id="auth"></span>
+</nav>
+<main>
+
+<div class="view" id="v-home">
+<div class="hero">
+<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+<div class="t"><h1>Find What Moves You</h1><p>Trusted agents, honest advice and a clear path to your next home.</p><a class="btn" href="#neighborhoods">Find Properties</a></div>
+<svg class="house" viewBox="0 0 600 240" aria-hidden="true"><rect x="40" y="110" width="520" height="130" fill="#0e6b5c"/><polygon points="20,115 300,10 580,115" fill="#0a4f44"/><rect x="90" y="140" width="90" height="100" rx="4" fill="#e0a43a"/><rect x="260" y="150" width="80" height="90" fill="#f5efe2"/><rect x="420" y="140" width="90" height="100" rx="4" fill="#e0a43a"/><circle cx="300" cy="75" r="22" fill="#f5efe2"/></svg>
+</div>
+<section><div class="wrap split">
+<div class="rv"><h2>Why Haven</h2><p>Life changes, and so do your needs. We do more than list places. We pair you with a local expert who helps you move forward with clarity and confidence.</p></div>
+<div class="rv d1 img" data-img="1"></div></div></section>
+<section style="background:var(--sf)"><div class="wrap">
+<h2 class="rv">This is about more than property.</h2>
+<div class="grid"><div class="rv img" data-img="2"></div><div class="rv d1 img" data-img="3"></div><div class="rv d2 img" data-img="4"></div></div>
+<p class="rv" style="margin-top:22px;max-width:620px">It is about progress, fresh starts and finding the place that fits who you are becoming.</p></div></section>
+<section><div class="wrap split">
+<div><h2 class="rv">Real Estate, Rewired.</h2>
+<div class="steps"><div class="step rv"><h3>Talk to a real person</h3><p>We match you with an expert who listens.</p></div><div class="step rv d1"><h3>Get clarity</h3><p>We define what you truly need.</p></div><div class="step rv d2"><h3>Move forward</h3><p>We find what fits and make it happen.</p></div></div>
+<br><a class="btn rv" href="#neighborhoods">Start Your Search</a></div>
+<div class="rv d1 img" data-img="5"></div></div></section>
+<section style="background:var(--sf)"><div class="wrap stats">
+<div class="rv"><b data-n="40000">0</b><p>Homes closed</p></div><div class="rv d1"><b data-n="900">0</b><p>Certified agents</p></div><div class="rv d2"><b data-n="5">0</b><p>Cities served</p></div><div class="rv d3"><b data-n="98">0</b><p>Percent satisfaction</p></div></div></section>
+<section><div class="wrap split">
+<div class="rv img" data-img="6"></div>
+<div class="rv d1"><p style="color:var(--ac);font-weight:700">For Agents</p><h2>Own your career, do not rent it.</h2><p>Our agents hold real equity in the company, so they are invested in your outcome. Join a team that gives you the tools, training and leadership to grow.</p><br><a class="btn" href="#join">Join The Movement</a></div></div></section>
+<section style="background:var(--sf)"><div class="wrap"><h2 class="rv">What clients say</h2>
+<div class="quote rv" id="q">
+<blockquote class="on">They found us a better apartment than we imagined and saved us real money. Fast replies, zero stress.<cite>Sara M.</cite></blockquote>
+<blockquote>Our house sold above asking in two weeks. Clear updates at every step.<cite>Daniel K.</cite></blockquote>
+<blockquote>As first time buyers we felt guided all the way to the keys.<cite>Hina R.</cite></blockquote></div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div></section>
+<section><div class="wrap"><h2 class="rv">How Haven can help</h2>
+<div class="grid">
+<div class="card rv"><div class="img" data-img="7"></div><h3>Buy</h3><p>Expert agents backed by mortgage, legal and appraisal pros.</p><a class="m" href="#services">Learn more</a></div>
+<div class="card rv d1"><div class="img" data-img="8"></div><h3>Sell</h3><p>Pro staging, smart pricing and constant open houses.</p><a class="m" href="#services">Learn more</a></div>
+<div class="card rv d2"><div class="img" data-img="9"></div><h3>Rent</h3><p>Early access to rentals before they reach the market.</p><a class="m" href="#services">Learn more</a></div></div></div></section>
+<section><div class="wrap"><div class="band rv"><h2>Find you. We will help you get there.</h2><p>Tell us what you are looking for and an agent will reach out.</p><a class="btn" href="#signup">Let us Get Started</a></div></div></section>
+</div>
+
+<div class="view" id="v-neighborhoods">
+<div class="ph"><h1>Neighborhoods</h1><p>Explore areas, compare lifestyles and find your block.</p></div>
+<section><div class="wrap grid" id="nb"></div></section></div>
+
+<div class="view" id="v-agents">
+<div class="ph"><h1>Our Agents</h1><p>Certified experts who know the streets, the buildings and the deals.</p></div>
+<section><div class="wrap grid" id="ag"></div></section></div>
+
+<div class="view" id="v-services">
+<div class="ph"><h1>Services</h1><p>Support that goes well beyond the sale.</p></div>
+<section><div class="wrap grid" id="sv"></div></section></div>
+
+<div class="view" id="v-join">
+<div class="ph"><h1>Join The Movement</h1><p>Own a part of the brand you build.</p></div>
+<section><div class="wrap split"><div><h2 class="rv">Why agents choose us</h2><div class="steps"><div class="step rv"><h3>Real equity</h3><p>Top performers share in company growth.</p></div><div class="step rv d1"><h3>Training and tools</h3><p>Certification, leads and technology included.</p></div><div class="step rv d2"><h3>Fair splits</h3><p>Keep more of what you earn.</p></div></div></div>
+<div class="rv d1 img" data-img="10"></div></div></section>
+<section style="padding-top:0"><div class="form" style="margin-top:0"><h2>Apply today</h2>
+<label>Full name</label><input id="jn"><label>Email</label><input id="je" type="email"><label>Years of experience</label><select><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select>
+<button class="btn" onclick="jsub()">Send application</button><div class="msg" id="jm"></div></div></section></div>
+
+<div class="view" id="v-login"><div class="form"><h2>Welcome back</h2><p>Sign in to your account.</p>
+<label>Email</label><input id="le" type="email"><label>Password</label><input id="lp" type="password">
+<button class="btn" onclick="login()">Sign In</button><div class="msg" id="lm"></div>
+<div class="sw">New here? <a href="#signup">Create an account</a></div></div></div>
+
+<div class="view" id="v-signup"><div class="form"><h2>Create account</h2><p>Save searches and talk to an agent.</p>
+<label>Full name</label><input id="sn"><label>Email</label><input id="se" type="email"><label>Password</label><input id="sp" type="password">
+<button class="btn" onclick="signup()">Sign Up</button><div class="msg" id="sm"></div>
+<div class="sw">Already registered? <a href="#login">Sign in</a></div></div></div>
+
+<div class="view" id="v-profile"><div class="pf">
+<div class="box" style="text-align:center"><div class="av" id="pa"></div><h3 id="pn"></h3><p id="pe"></p><br><button class="btn o" onclick="logout()">Sign Out</button></div>
+<div class="box"><h2>Your profile</h2><div id="pr"></div>
+<br><label>Update name</label><input id="un"><button class="btn" style="margin-top:16px" onclick="upd()">Save changes</button><div class="msg" id="um" style="color:var(--ac)"></div></div></div></div>
+
+</main>
+<footer><div class="g">
+<div><div class="logo">HAVEN</div><p>12 Market Street, Suite 4<br>hello@haven.example</p></div>
+<div><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a></div>
+<div><a href="#join">Join</a><a href="#login">Sign In</a><a href="#signup">Sign Up</a></div></div>
+<div class="cp">Copyright 2026 Haven Realty. Demo website.</div></footer>
+
+<script>
+var U=null,store={};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return store[k]||null;store[k]=v}}
+function art(seed){var P=[["#f6d8a8","#e98a5b","#2f5d62"],["#cfe6ee","#7fb2c4","#0e6b5c"],["#e9dcc7","#c98f4a","#4a3f35"],["#d6ead2","#7bb27a","#26473a"],["#e3d5ee","#9b7fc0","#3b2f5c"],["#f3e0d4","#d98c6f","#5a3a34"],["#d5e4f2","#6a98c9","#223d5e"]];var c=P[seed%P.length],w=30+(seed*17)%50,h=60+(seed*29)%70,x=40+(seed*23)%80;
+var s='<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="'+c[0]+'"/><circle cx="'+(60+seed*31%260)+'" cy="70" r="34" fill="#fff" opacity=".7"/><rect y="220" width="400" height="80" fill="'+c[1]+'"/>';
+for(var i=0;i<5;i++){var bh=h+(i*37+seed*11)%90,bx=x+i*(w+14)-30;s+='<rect x="'+bx+'" y="'+(230-bh)+'" width="'+w+'" height="'+bh+'" fill="'+c[2]+'" opacity="'+(.7+i*.06)+'"/>';for(var j=0;j<Math.floor(bh/26);j++)s+='<rect x="'+(bx+6)+'" y="'+(240-bh+j*26)+'" width="'+(w-12)+'" height="10" fill="'+c[0]+'" opacity=".8"/>'}
+return s+'</svg>'}
+document.querySelectorAll("[data-img]").forEach(function(e){e.innerHTML=art(+e.dataset.img)});
+function fill(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")}
+fill("nb",[["Riverside","Quiet streets near the water"],["Old Town","Historic homes and cafes"],["Hillcrest","Family houses with gardens"],["Central Park Row","Walkable and lively"],["Lakeview","Open views and new towers"],["Maple Grove","Green and school friendly"]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+11)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#agents">Find an agent</a></div>'});
+fill("ag",[["Ayesha Khan","Buying and renting"],["Daniel Ross","Luxury sales"],["Maria Lopez","First time buyers"],["Omar Siddiqui","Investment"],["Julia Chen","Rentals"],["Tom Baker","Development"]],function(a,i){return '<div class="card agent rv d'+(i%3)+'"><div class="img">'+art(i+21)+'</div><h3>'+a[0]+'</h3><span class="tag">'+a[1]+'</span><span class="tag">Certified</span></div>'});
+fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Contracts reviewed by real attorneys."],["Appraisal","Accurate valuations you can trust."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
+function user(){try{return JSON.parse(ls("hv_session")||"null")}catch(e){return null}}
+function users(){try{return JSON.parse(ls("hv_users")||"{}")}catch(e){return {}}}
+function $(i){return document.getElementById(i)}
+function signup(){var n=$("sn").value.trim(),e=$("se").value.trim().toLowerCase(),p=$("sp").value,m=$("sm"),us=users();
+if(!n||!/\S+@\S+\.\S+/.test(e)||p.length<6){m.textContent="Enter a name, valid email and 6+ character password.";return}
+if(us[e]){m.textContent="This email is already registered.";return}
+us[e]={name:n,email:e,pw:p,joined:new Date().toDateString()};ls("hv_users",JSON.stringify(us));ls("hv_session",JSON.stringify({email:e}));location.hash="profile"}
+function login(){var e=$("le").value.trim().toLowerCase(),us=users();
+if(!us[e]||us[e].pw!==$("lp").value){$("lm").textContent="Email or password is incorrect.";return}
+ls("hv_session",JSON.stringify({email:e}));location.hash="profile"}
+function logout(){ls("hv_session","null");location.hash="home"}
+function upd(){var u=user(),us=users(),n=$("un").value.trim();if(!u||!n)return;us[u.email].name=n;ls("hv_users",JSON.stringify(us));$("um").textContent="Saved.";render()}
+function jsub(){$("jm").style.color="var(--ac)";$("jm").textContent=($("jn").value&&$("je").value)?"Thank you. We will contact you soon.":"Please fill your name and email."}
+function render(){var u=user(),d=u&&users()[u.email];
+$("auth").innerHTML=d?'<a class="btn o" href="#profile">'+d.name.split(" ")[0]+'</a>':'<a class="l" href="#login" style="margin-right:14px">Sign In</a><a class="btn" href="#signup">Sign Up</a>';
+if(d){$("pa").textContent=d.name[0].toUpperCase();$("pn").textContent=d.name;$("pe").textContent=d.email;
+$("pr").innerHTML='<div class="row"><span>Name</span><b>'+d.name+'</b></div><div class="row"><span>Email</span><b>'+d.email+'</b></div><div class="row"><span>Member since</span><b>'+d.joined+'</b></div><div class="row"><span>Saved searches</span><b>0</b></div>'}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var b=e.target.querySelector("[data-n]");if(b)count(b)}})},{threshold:.15});
+function count(b){var t=+b.dataset.n,s=0,st=Math.max(1,Math.ceil(t/40)),iv=setInterval(function(){s=Math.min(t,s+st);b.textContent=s.toLocaleString();if(s>=t)clearInterval(iv)},25)}
+function route(){var h=(location.hash||"#home").slice(1),u=user();if(h=="profile"&&!u)h="login";if(!$("v-"+h))h="home";
+document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});$("v-"+h).classList.add("on");
+document.querySelectorAll("nav a.l").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+h)});
+render();window.scrollTo(0,0);document.querySelectorAll("#v-"+h+" .rv:not(.in)").forEach(function(e){io.observe(e)})}
+window.addEventListener("hashchange",route);route();
+var qi=0,qs=document.querySelectorAll("#q blockquote"),dt=document.querySelectorAll("#dots i");
+function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});dt.forEach(function(d,k){d.classList.toggle("on",k==i)})}
+dt.forEach(function(d,k){d.onclick=function(){show(k)}});setInterval(function(){show((qi+1)%qs.length)},4000);
+</script>
+</body>
+</html>
