@@ -97,13 +97,63 @@ footer .g{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;max
 footer a{display:block;color:var(--mu);margin:6px 0;transition:color .2s}footer a:hover{color:var(--ac)}
 .cp{text-align:center;color:var(--mu);font-size:.85rem;margin-top:30px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Award-focused showcase upgrade */
+:root{--bg:#f4f1e9;--sf:#fffdf8;--tx:#17251f;--mu:#68766f;--ac:#174b3e;--ac2:#d9a441;--ln:#e4dfd3}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+h1,h2,h3{letter-spacing:-.035em}
+nav{padding:15px 5vw;box-shadow:0 4px 24px rgba(20,35,28,.04)}
+.logo{letter-spacing:.12em;font-family:Georgia,serif}
+.hero{min-height:82vh;background:linear-gradient(90deg,rgba(12,35,28,.83),rgba(12,35,28,.25)),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90") center/cover no-repeat;color:#fff}
+.hero p{color:#e9eee9;max-width:560px}
+.hero h1{max-width:780px;margin:auto}
+.hero .t{max-width:850px}
+.hero .btn{background:var(--ac2);color:#17251f}
+.cloud,.house{display:none}
+section{padding-top:92px;padding-bottom:92px}
+.card{border-radius:18px;overflow:hidden;padding:0 0 20px;box-shadow:0 6px 24px rgba(23,37,31,.04)}
+.card .img{border-radius:0}
+.card h3,.card p,.card a.m{margin-left:20px;margin-right:20px}
+.img{border-radius:18px}
+.card .img{border-radius:0}
+.btn{font-weight:700;letter-spacing:.01em}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.ph{padding-top:92px;padding-bottom:60px}
+.ph h1{letter-spacing:-.05em}
+#featured{background:#ebe7dc}
+.property-tools{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;margin:26px 0 30px}
+.property-tools input,.property-tools select{background:#fffdf8}
+.property-card{position:relative}
+.property-card .img{aspect-ratio:1.35}
+.property-price{font-size:1.25rem;font-weight:800;color:var(--ac);margin:14px 20px 0}
+.property-meta{display:flex;gap:14px;flex-wrap:wrap;margin:8px 20px;color:var(--mu);font-size:.88rem}
+.property-actions{display:flex;gap:9px;margin:16px 20px 0;flex-wrap:wrap}
+.property-actions .btn{padding:10px 16px;font-size:.86rem}
+.save-btn{border:1px solid var(--ln);background:transparent;color:var(--ac);border-radius:30px;padding:9px 13px;cursor:pointer}
+.save-btn.saved{background:#f8e9c8;border-color:#d9a441;color:#573d0c}
+.pill{display:inline-block;background:#e5eee9;color:#174b3e;padding:5px 10px;border-radius:30px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:16px 20px 0}
+.empty-state{padding:32px;text-align:center;border:1px dashed #b9c5bc;border-radius:18px;color:var(--mu);grid-column:1/-1}
+#property-modal{position:fixed;inset:0;background:rgba(9,20,16,.72);z-index:100;display:none;place-items:center;padding:20px}
+#property-modal.open{display:grid}
+.modal-panel{background:var(--sf);color:var(--tx);width:min(900px,100%);max-height:90vh;overflow:auto;border-radius:24px;position:relative}
+.modal-panel .img{border-radius:0;aspect-ratio:16/7}
+.modal-body{padding:28px}
+.modal-close{position:absolute;right:16px;top:16px;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#17251f;font-size:1.4rem;cursor:pointer;z-index:2}
+.modal-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:20px}
+.demo-note{font-size:.83rem;color:var(--mu);padding:12px 15px;border-left:3px solid var(--ac2);background:rgba(217,164,65,.1);border-radius:0 10px 10px 0}
+.mobile-menu{display:none}
+.menu-toggle{display:none;border:1px solid var(--ln);background:transparent;color:var(--tx);padding:8px 12px;border-radius:30px}
+@media(max-width:760px){.property-tools{grid-template-columns:1fr 1fr}.property-tools input{grid-column:1/-1}.modal-grid{grid-template-columns:1fr}.hero{min-height:76vh}.menu-toggle{display:block}.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sf);padding:14px 5vw 22px;border-bottom:1px solid var(--ln);box-shadow:0 14px 20px rgba(0,0,0,.08)}.mobile-menu.open{display:grid;gap:14px}.mobile-menu a{padding:7px 0}.ph{padding-top:68px}}
+@media(max-width:430px){.property-tools{grid-template-columns:1fr}.property-tools input{grid-column:auto}.property-actions .btn{flex:1;text-align:center}.modal-body{padding:20px}}
+
 </style>
 </head>
 <body>
 <nav>
 <a class="logo" href="#home">HAVEN</a>
 <a class="l" href="#neighborhoods">Neighborhoods</a><a class="l" href="#agents">Agents</a><a class="l" href="#services">Services</a><a class="l" href="#join">Join</a>
-<span id="auth"></span>
+<span id="auth"></span><button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button><div class="mobile-menu" id="mobile-menu"><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a><a href="#join">Join our team</a><a href="#featured">Explore homes</a></div>
 </nav>
 <main>
 
@@ -113,6 +163,18 @@ footer a{display:block;color:var(--mu);margin:6px 0;transition:color .2s}footer 
 <div class="t"><h1>Find What Moves You</h1><p>Trusted agents, honest advice and a clear path to your next home.</p><a class="btn" href="#neighborhoods">Find Properties</a></div>
 <svg class="house" viewBox="0 0 600 240" aria-hidden="true"><rect x="40" y="110" width="520" height="130" fill="#0e6b5c"/><polygon points="20,115 300,10 580,115" fill="#0a4f44"/><rect x="90" y="140" width="90" height="100" rx="4" fill="#e0a43a"/><rect x="260" y="150" width="80" height="90" fill="#f5efe2"/><rect x="420" y="140" width="90" height="100" rx="4" fill="#e0a43a"/><circle cx="300" cy="75" r="22" fill="#f5efe2"/></svg>
 </div>
+
+<section id="featured"><div class="wrap">
+<div class="rv"><p style="color:var(--ac);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem">A considered collection</p><h2>Find a place to call yours.</h2><p>Explore a hand-picked sample of homes. Search by keyword, location and budget.</p></div>
+<div class="property-tools rv">
+<input id="property-search" type="search" placeholder="Search homes, areas or features" aria-label="Search properties">
+<select id="property-type" aria-label="Property type"><option value="">All property types</option><option>House</option><option>Apartment</option><option>Villa</option></select>
+<select id="property-sort" aria-label="Sort properties"><option value="featured">Featured first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+<button class="btn" id="clear-filters" type="button">Clear</button>
+</div>
+<div class="grid" id="property-grid" aria-live="polite"></div>
+<p class="demo-note" style="margin-top:24px">Showcase demo: these sample listings, prices and locations are illustrative, not live inventory. Replace them with verified client listings before launch.</p>
+</div></section>
 <section><div class="wrap split">
 <div class="rv"><h2>Why Haven</h2><p>Life changes, and so do your needs. We do more than list places. We pair you with a local expert who helps you move forward with clarity and confidence.</p></div>
 <div class="rv d1 img" data-img="1"></div></div></section>
@@ -164,12 +226,12 @@ footer a{display:block;color:var(--mu);margin:6px 0;transition:color .2s}footer 
 <label>Full name</label><input id="jn"><label>Email</label><input id="je" type="email"><label>Years of experience</label><select><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select>
 <button class="btn" onclick="jsub()">Send application</button><div class="msg" id="jm"></div></div></section></div>
 
-<div class="view" id="v-login"><div class="form"><h2>Welcome back</h2><p>Sign in to your account.</p>
+<div class="view" id="v-login"><div class="form"><h2>Welcome back</h2><p>Account access is disabled in this showcase until a secure backend is connected.</p>
 <label>Email</label><input id="le" type="email"><label>Password</label><input id="lp" type="password">
 <button class="btn" onclick="login()">Sign In</button><div class="msg" id="lm"></div>
 <div class="sw">New here? <a href="#signup">Create an account</a></div></div></div>
 
-<div class="view" id="v-signup"><div class="form"><h2>Create account</h2><p>Save searches and talk to an agent.</p>
+<div class="view" id="v-signup"><div class="form"><h2>Create account</h2><p>Create a secure account after connecting your preferred authentication provider.</p>
 <label>Full name</label><input id="sn"><label>Email</label><input id="se" type="email"><label>Password</label><input id="sp" type="password">
 <button class="btn" onclick="signup()">Sign Up</button><div class="msg" id="sm"></div>
 <div class="sw">Already registered? <a href="#login">Sign in</a></div></div></div>
@@ -179,12 +241,13 @@ footer a{display:block;color:var(--mu);margin:6px 0;transition:color .2s}footer 
 <div class="box"><h2>Your profile</h2><div id="pr"></div>
 <br><label>Update name</label><input id="un"><button class="btn" style="margin-top:16px" onclick="upd()">Save changes</button><div class="msg" id="um" style="color:var(--ac)"></div></div></div></div>
 
+<div id="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel"><button class="modal-close" id="modal-close" aria-label="Close details">×</button><div id="modal-content"></div></div></div>
 </main>
 <footer><div class="g">
-<div><div class="logo">HAVEN</div><p>12 Market Street, Suite 4<br>hello@haven.example</p></div>
+<div><div class="logo">HAVEN</div><p>A real-estate brand concept<br>Contact details to be configured by the buyer</p></div>
 <div><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a></div>
 <div><a href="#join">Join</a><a href="#login">Sign In</a><a href="#signup">Sign Up</a></div></div>
-<div class="cp">Copyright 2026 Haven Realty. Demo website.</div></footer>
+<div class="cp">© 2026 Haven Realty. Concept website — sample content for demonstration.</div></footer>
 
 <script>
 var U=null,store={};
@@ -212,16 +275,11 @@ function fill(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).joi
 fill("nb",[["Riverside","Quiet streets near the water"],["Old Town","Historic homes and cafes"],["Hillcrest","Family houses with gardens"],["Central Park Row","Walkable and lively"],["Lakeview","Open views and new towers"],["Maple Grove","Green and school friendly"]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+11)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#agents">Find an agent</a></div>'});
 fill("ag",[["Ayesha Khan","Buying and renting"],["Daniel Ross","Luxury sales"],["Maria Lopez","First time buyers"],["Omar Siddiqui","Investment"],["Julia Chen","Rentals"],["Tom Baker","Development"]],function(a,i){return '<div class="card agent rv d'+(i%3)+'"><div class="img">'+art(i+21)+'</div><h3>'+a[0]+'</h3><span class="tag">'+a[1]+'</span><span class="tag">Certified</span></div>'});
 fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Contracts reviewed by real attorneys."],["Appraisal","Accurate valuations you can trust."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
-function user(){try{return JSON.parse(ls("hv_session")||"null")}catch(e){return null}}
-function users(){try{return JSON.parse(ls("hv_users")||"{}")}catch(e){return {}}}
+function user(){return null}
+function users(){return {}}
 function $(i){return document.getElementById(i)}
-function signup(){var n=$("sn").value.trim(),e=$("se").value.trim().toLowerCase(),p=$("sp").value,m=$("sm"),us=users();
-if(!n||!/\S+@\S+\.\S+/.test(e)||p.length<6){m.textContent="Enter a name, valid email and 6+ character password.";return}
-if(us[e]){m.textContent="This email is already registered.";return}
-us[e]={name:n,email:e,pw:p,joined:new Date().toDateString()};ls("hv_users",JSON.stringify(us));ls("hv_session",JSON.stringify({email:e}));location.hash="profile"}
-function login(){var e=$("le").value.trim().toLowerCase(),us=users();
-if(!us[e]||us[e].pw!==$("lp").value){$("lm").textContent="Email or password is incorrect.";return}
-ls("hv_session",JSON.stringify({email:e}));location.hash="profile"}
+function signup(){$("sm").textContent="Secure account creation is not enabled in this demo. Connect Firebase or another auth provider before launch."}
+function login(){$("lm").textContent="Secure sign-in is not enabled in this demo. Connect Firebase or another auth provider before launch."}
 function logout(){ls("hv_session","null");location.hash="home"}
 function upd(){var u=user(),us=users(),n=$("un").value.trim();if(!u||!n)return;us[u.email].name=n;ls("hv_users",JSON.stringify(us));$("um").textContent="Saved.";render()}
 function jsub(){$("jm").style.color="var(--ac)";$("jm").textContent=($("jn").value&&$("je").value)?"Thank you. We will contact you soon.":"Please fill your name and email."}
@@ -239,6 +297,39 @@ window.addEventListener("hashchange",route);route();
 var qi=0,qs=document.querySelectorAll("#q blockquote"),dt=document.querySelectorAll("#dots i");
 function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});dt.forEach(function(d,k){d.classList.toggle("on",k==i)})}
 dt.forEach(function(d,k){d.onclick=function(){show(k)}});setInterval(function(){show((qi+1)%qs.length)},4000);
+
+/* Sample listing explorer: client-side demo interactions, no backend dependency */
+var properties=[
+{id:"h01",title:"The Willow Residence",type:"House",area:"Northwood",price:485000,beds:4,baths:3,areaSize:"2,450 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",desc:"A light-filled family home with generous living spaces, a landscaped garden and a calm residential setting.",features:["Garden","Parking","Open-plan kitchen"]},
+{id:"h02",title:"The Glasshouse Apartment",type:"Apartment",area:"Central District",price:315000,beds:2,baths:2,areaSize:"1,180 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",desc:"A refined city apartment with clean lines, warm finishes and easy access to everyday essentials.",features:["Balcony","Concierge","City views"]},
+{id:"h03",title:"Olive Grove Villa",type:"Villa",area:"West Ridge",price:795000,beds:5,baths:4,areaSize:"3,600 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85",desc:"A contemporary villa designed around indoor-outdoor living, with generous entertaining spaces.",features:["Pool","Garden","Double garage"]},
+{id:"h04",title:"The Courtyard House",type:"House",area:"Old Quarter",price:399000,beds:3,baths:2,areaSize:"1,940 sq ft",status:"New listing",img:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",desc:"A welcoming home with a private courtyard, thoughtful storage and character throughout.",features:["Courtyard","Renovated","Walkable area"]},
+{id:"h05",title:"Parkside Penthouse",type:"Apartment",area:"Park Avenue",price:625000,beds:3,baths:3,areaSize:"2,100 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",desc:"A bright top-floor residence with a generous terrace and open views across the neighbourhood.",features:["Terrace","Lift","Park views"]},
+{id:"h06",title:"Cedar Lane Retreat",type:"House",area:"Maple Grove",price:540000,beds:4,baths:3,areaSize:"2,700 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600585154526-990dceb4db0d?auto=format&fit=crop&w=1200&q=85",desc:"A peaceful home with flexible family spaces, mature planting and a practical modern layout.",features:["Garden","Home office","Garage"]}
+];
+function money(n){return "$"+n.toLocaleString("en-US")}
+function savedHomes(){try{return JSON.parse(localStorage.getItem("haven_saved")||"[]")}catch(e){return []}}
+function saveHome(id){var a=savedHomes();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);try{localStorage.setItem("haven_saved",JSON.stringify(a))}catch(e){};renderProperties()}
+function renderProperties(){
+ var grid=$("property-grid");if(!grid)return;
+ var q=($("property-search").value||"").trim().toLowerCase(),t=$("property-type").value,sort=$("property-sort").value;
+ var list=properties.filter(p=>(!t||p.type===t)&&(!q||[p.title,p.area,p.type,p.desc,p.features.join(" ")].join(" ").toLowerCase().includes(q)));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ var fav=savedHomes();
+ grid.innerHTML=list.length?list.map(p=>'<article class="card property-card"><div class="img"><img src="'+p.img+'" alt="'+p.title+'" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover"></div><span class="pill">'+p.status+'</span><div class="property-price">'+money(p.price)+'</div><h3>'+p.title+'</h3><p style="margin-top:3px">'+p.area+'</p><div class="property-meta"><span>🛏 '+p.beds+' beds</span><span>▱ '+p.baths+' baths</span><span>'+p.areaSize+'</span></div><div class="property-actions"><button class="btn" onclick="openProperty(\''+p.id+'\')">View property</button><button class="save-btn '+(fav.includes(p.id)?"saved":"")+'" onclick="saveHome(\''+p.id+'\')" aria-label="Save '+p.title+'">'+(fav.includes(p.id)?"♥ Saved":"♡ Save")+'</button></div></article>').join(""):'<div class="empty-state">No homes match those filters. Try another search or clear your filters.</div>';
+}
+function openProperty(id){
+ var p=properties.find(x=>x.id===id);if(!p)return;
+ $("modal-content").innerHTML='<div class="img"><img src="'+p.img+'" alt="'+p.title+'" style="width:100%;height:100%;object-fit:cover"></div><div class="modal-body"><span class="pill">'+p.status+'</span><div class="modal-grid"><div><h2 id="modal-title">'+p.title+'</h2><p>'+p.area+' · '+p.type+'</p><p style="margin-top:18px">'+p.desc+'</p><div class="property-meta" style="margin:18px 0"><span>🛏 '+p.beds+' bedrooms</span><span>▱ '+p.baths+' bathrooms</span><span>'+p.areaSize+'</span></div><p><b>Highlights:</b> '+p.features.join(" · ")+'</p></div><div><h2>'+money(p.price)+'</h2><p class="demo-note">Sample listing. Price and availability are illustrative.</p><form id="enquiry-form" style="margin-top:18px"><label for="enquiry-name">Your name</label><input id="enquiry-name" required placeholder="Full name"><label for="enquiry-email">Email address</label><input id="enquiry-email" type="email" required placeholder="you@example.com"><label for="enquiry-message">Message</label><input id="enquiry-message" required value="I would like to know more about '+p.title+'"><button class="btn" style="width:100%;margin-top:16px" type="submit">Prepare enquiry</button><p class="demo-note" style="margin-top:12px">Demo only: this saves an enquiry preview in this browser. Connect a real CRM or email service to receive leads.</p></form></div></div></div>';
+ $("property-modal").classList.add("open");document.body.style.overflow="hidden";
+ $("enquiry-form").addEventListener("submit",function(e){e.preventDefault();var lead={property:p.title,name:$("enquiry-name").value,email:$("enquiry-email").value,message:$("enquiry-message").value,created:new Date().toISOString()};var leads=[];try{leads=JSON.parse(localStorage.getItem("haven_demo_enquiries")||"[]")}catch(x){};leads.push(lead);try{localStorage.setItem("haven_demo_enquiries",JSON.stringify(leads))}catch(x){};this.innerHTML='<p class="demo-note">Your enquiry preview has been saved in this browser. A live website needs a connected email/CRM backend to deliver it to an agent.</p>'});
+}
+function closeProperty(){$("property-modal").classList.remove("open");document.body.style.overflow=""}
+$("property-search").addEventListener("input",renderProperties);$("property-type").addEventListener("change",renderProperties);$("property-sort").addEventListener("change",renderProperties);$("clear-filters").addEventListener("click",function(){$("property-search").value="";$("property-type").value="";$("property-sort").value="featured";renderProperties()});
+$("modal-close").addEventListener("click",closeProperty);$("property-modal").addEventListener("click",function(e){if(e.target===$("property-modal"))closeProperty()});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProperty()});
+$("menu-toggle").addEventListener("click",function(){var m=$("mobile-menu"),open=m.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});$("mobile-menu").querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){$("mobile-menu").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false")})});
+renderProperties();
+
 </script>
 </body>
 </html>
