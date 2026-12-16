@@ -4,8 +4,11 @@ const LISTINGS_URL = "https://havean-74940-default-rtdb.firebaseio.com/propertie
 const GEMINI_MODEL = "gemini-3.8-flash"; // Verified current Gemini Developer API model ID.
 
 export default async function handler(req, res) {
+  if (req.method === "GET") {
+    return res.status(200).json({ provider: "Google Gemini", model: GEMINI_MODEL, configured: Boolean(process.env.GEMINI_API_KEY) });
+  }
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Method not allowed." });
   }
 
@@ -66,7 +69,10 @@ export default async function handler(req, res) {
         GEMINI_MODEL + ":generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
         body: JSON.stringify({
           systemInstruction: {
             parts: [{ text: systemInstruction }]
@@ -91,11 +97,16 @@ export default async function handler(req, res) {
     if (!upstream.ok) {
       const message = result?.error?.message || "The Gemini service returned an error.";
       console.error("Gemini API error:", upstream.status, message);
-      return res.status(502).json({
-        error: upstream.status === 429
-          ? "Haven AI is receiving too many requests. Please wait a moment and try again."
-          : "Haven AI could not complete that request. Please try again shortly."
-      });
+      const friendly = upstream.status === 400 || upstream.status === 401
+        ? "Gemini rejected the API key or request. Check that GEMINI_API_KEY is a valid Gemini Developer API key."
+        : upstream.status === 403
+          ? "Gemini access is blocked. Check API restrictions, billing and Gemini API access for this key."
+          : upstream.status === 404
+            ? "The selected Gemini model or API endpoint was not found. Check the model configuration."
+            : upstream.status === 429
+              ? "Haven AI is receiving too many requests. Check Gemini quota or wait a moment and try again."
+              : "Haven AI could not complete that request. Please try again shortly.";
+      return res.status(502).json({ error: friendly });
     }
 
     const answer = (result?.candidates?.[0]?.content?.parts || [])
