@@ -414,7 +414,7 @@ import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10
 const firebaseConfig={apiKey:"AIzaSyAG4zQ_tn3KQJcEu5s2hbcXD2Vhmm8rZDA",authDomain:"havean-74940.firebaseapp.com",databaseURL:"https://havean-74940-default-rtdb.firebaseio.com",projectId:"havean-74940",storageBucket:"havean-74940.firebasestorage.app",messagingSenderId:"678291515137",appId:"1:678291515137:web:21399e66e98fa01f361d00",measurementId:"G-X6TQNHFN6Q"};
 try{
  const app=initializeApp(firebaseConfig),db=getDatabase(app);
- onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(data&&typeof window.renderAgents==="function")window.renderAgents(data)},error=>console.warn("Haven agents unavailable; showing showcase profiles.",error));
+ onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(typeof window.renderAgents==="function")window.renderAgents(data||{})},error=>console.warn("Haven agents unavailable; showing showcase profiles.",error));
  let liveProperties=null,catalogEnabled=false;
  function applyCatalog(){
   if(!catalogEnabled)return;
