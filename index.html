@@ -334,7 +334,7 @@ var name=safeText(a.name),photo=safeText(a.photo||a.photoURL||a.image||"https://
 var role=safeText(a.role||"Real Estate Agent"),specialty=safeText(a.specialty||a.specialization||"Property Services"),experience=safeText(a.experience||"");
 var phone=safeText(a.phone||""),email=safeText(a.email||"");
 return '<article class="card agent rv d'+(i%3)+'"><div class="img"><img src="'+photo+'" alt="Portrait of '+name+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80\'"></div><h3>'+name+'</h3><p>'+role+'</p><span class="tag">'+specialty+'</span>'+(experience?'<span class="tag">'+experience+'</span>':'')+(phone?'<a class="m" href="tel:'+phone+'">Call agent</a>':'')+(email?'<a class="m" href="mailto:'+email+'">Email agent</a>':'')+'</article>'
-}).join("");
+}).join("")||'<div class="empty-state">No agent profiles have been published yet. The Haven team can add verified agents through the management portal.</div>';
 }
 renderAgents([]);window.renderAgents=renderAgents;
 fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Guidance on coordinating with qualified legal professionals."],["Appraisal","Property valuation guidance for informed decisions."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
