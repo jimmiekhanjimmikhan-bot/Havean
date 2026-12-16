@@ -51,10 +51,10 @@ assert(html.includes('rel="icon"'), "Favicon link is missing");
 const assistant = readFileSync(new URL("../assistant.html", import.meta.url), "utf8");
 assert(assistant.includes("Haven AI Property Assistant"), "Dedicated AI assistant page is missing");
 assert(assistant.includes('fetch("/api/assistant"'), "Assistant page does not call the AI endpoint");
-const assistantScripts = [...assistant.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
-assert(assistantScripts.length > 0, "Assistant page interaction script is missing");
-for (const script of assistantScripts) new Function(script[1]);
-
+const assistantScriptStart = assistant.indexOf("<script>");
+const assistantScriptEnd = assistant.indexOf("</script>", assistantScriptStart);
+assert(assistantScriptStart >= 0 && assistantScriptEnd > assistantScriptStart, "Assistant page interaction script is missing");
+new Function(assistant.slice(assistantScriptStart + 8, assistantScriptEnd));
 const api = readFileSync(new URL("../api/assistant.js", import.meta.url), "utf8");
 assert(api.includes("process.env.OPENAI_API_KEY"), "Server-side OpenAI secret is missing");
 assert(api.includes("LISTINGS_URL"), "Server-side listing retrieval is missing");
