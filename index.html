@@ -337,7 +337,7 @@ function renderAgents(list){
 var target=$("ag");if(!target)return;
 var agents=Array.isArray(list)?list:Object.keys(list||{}).map(function(k){var a=list[k]||{};a.id=a.id||k;return a});
 agents=agents.filter(function(a){return a&&a.name&&a.active!==false});
-if(!agents.length)agents=demoAgents;
+
 target.innerHTML=agents.map(function(a,i){
 var name=safeText(a.name),photo=safeText(a.photo||a.photoURL||a.image||"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85");
 var role=safeText(a.role||"Real Estate Agent"),specialty=safeText(a.specialty||a.specialization||"Property Services"),experience=safeText(a.experience||"");
