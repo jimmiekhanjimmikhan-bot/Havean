@@ -1,21 +1,34 @@
-// Haven AI endpoint: property records and provider credentials stay server-side.
+// Haven AI endpoint powered by Google Gemini.
+// Property records and provider credentials stay server-side.
 const LISTINGS_URL = "https://havean-74940-default-rtdb.firebaseio.com/properties.json";
+const GEMINI_MODEL = "gemini-2.5-flash";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });
   }
-  const apiKey = process.env.OPENAI_API_KEY;
+
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(503).json({ error: "Haven AI is getting ready. Please try again shortly." });
+    return res.status(503).json({
+      error: "Haven AI is not configured yet. Add GEMINI_API_KEY in the Vercel project environment variables."
+    });
   }
-  const question = typeof req.body?.question === "string" ? req.body.question.trim().slice(0, 2000) : "";
-  if (!question) return res.status(400).json({ error: "Tell Haven what kind of property you are looking for." });
+
+  const question = typeof req.body?.question === "string"
+    ? req.body.question.trim().slice(0, 2000)
+    : "";
+  if (!question) {
+    return res.status(400).json({ error: "Tell Haven what kind of property you are looking for." });
+  }
 
   try {
-    const listingsResponse = await fetch(LISTINGS_URL, { headers: { "Accept": "application/json" } });
+    const listingsResponse = await fetch(LISTINGS_URL, {
+      headers: { Accept: "application/json" }
+    });
     if (!listingsResponse.ok) throw new Error("Listings are temporarily unavailable.");
+
     const raw = await listingsResponse.json() || {};
     const listings = Object.entries(raw).map(([id, p]) => ({
       id,
@@ -36,26 +49,70 @@ export default async function handler(req, res) {
       status: String(p?.status || "For sale").slice(0, 40)
     })).filter(p => p.title && raw[p.id]?.active !== false).slice(0, 100);
 
-    const upstream = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "gpt-4.1-mini",
-        instructions: "You are Haven Realty's intelligent property advisor. Understand the customer's request naturally, ask a brief clarifying question if the request is too vague, and compare only the supplied Haven property listings. Select relevant properties using the full meaning of the request, not keyword-only or fixed rules. For each suggested property, explain specific pros and cons based strictly on the supplied facts. Never invent availability, prices, facilities, school distances, neighbourhood facts, yields, or listing details. If no listing fits, say so and suggest which preference could be relaxed. Clearly mark demo=true listings as fictional examples, not verified homes for sale. Do not provide legal, financial, or valuation guarantees. Use friendly, clear language and headings.",
-        input: "Customer request:\n" + question + "\n\nCurrent published property listings (JSON):\n" + JSON.stringify(listings),
-        max_output_tokens: 900
-      })
-    });
-    const result = await upstream.json();
+    const systemInstruction = [
+      "You are Haven Realty's intelligent property advisor.",
+      "Understand customer requests naturally and ask one brief clarifying question when needed.",
+      "Compare and recommend only the supplied Haven property listings.",
+      "For each suggested property, explain specific pros and cons based strictly on supplied facts.",
+      "Never invent availability, prices, facilities, school distances, neighbourhood facts, yields, or listing details.",
+      "If no listing fits, say so and suggest which preference could be relaxed.",
+      "Clearly identify demo=true listings as fictional examples, not verified homes for sale.",
+      "Do not provide legal, financial, or valuation guarantees.",
+      "Use friendly, clear language and readable headings."
+    ].join(" ");
+
+    const upstream = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+        GEMINI_MODEL + ":generateContent?key=" + encodeURIComponent(apiKey),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemInstruction }]
+          },
+          contents: [{
+            role: "user",
+            parts: [{
+              text: "Customer conversation and latest request:\n" + question +
+                "\n\nCurrent published Haven property listings (JSON):\n" +
+                JSON.stringify(listings)
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.35,
+            maxOutputTokens: 1100
+          }
+        })
+      }
+    );
+
+    const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      const message = result?.error?.message || "The AI service returned an error.";
-      return res.status(502).json({ error: message.slice(0, 260) });
+      const message = result?.error?.message || "The Gemini service returned an error.";
+      console.error("Gemini API error:", upstream.status, message);
+      return res.status(502).json({
+        error: upstream.status === 429
+          ? "Haven AI is receiving too many requests. Please wait a moment and try again."
+          : "Haven AI could not complete that request. Please try again shortly."
+      });
     }
-    const answer = (result.output || []).flatMap(item => item.content || []).filter(part => part.type === "output_text").map(part => part.text).join("\n").trim();
-    if (!answer) return res.status(502).json({ error: "No answer came back. Please try again." });
+
+    const answer = (result?.candidates?.[0]?.content?.parts || [])
+      .map(part => typeof part.text === "string" ? part.text : "")
+      .join("\n")
+      .trim();
+
+    if (!answer) {
+      return res.status(502).json({ error: "Gemini did not return an answer. Please try again." });
+    }
+
     res.setHeader("Cache-Control", "no-store");
     return res.status(200).json({ answer });
   } catch (error) {
-    return res.status(502).json({ error: "Haven could not reach the latest listings or AI service. Please try again shortly." });
+    console.error("Haven assistant error:", error);
+    return res.status(502).json({
+      error: "Haven could not reach the latest listings or AI service. Please try again shortly."
+    });
   }
 }
