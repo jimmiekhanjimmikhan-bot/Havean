@@ -58,7 +58,7 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 $("login").addEventListener("click",async()=>{say("login-status","Signing in…");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){say("login-status",e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message,true)}});
 $("logout").addEventListener("click",()=>signOut(auth));
 onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){$("login-panel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logout").classList.add("hidden");return}
-try{const token=await user.getIdTokenResult(true);if(token.claims.admin!==true){await signOut(auth);say("login-status","This account is not authorized as a Haven administrator.",true);return}
+try{const token=await user.getIdTokenResult(true);if(user.email!=="shoaibjanax@gmail.com"){await signOut(auth);say("login-status","This account is not authorized as a Haven administrator.",true);return}
 $("login-panel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");listenAgents();
 }catch(e){await signOut(auth);say("login-status","Could not verify administrator access. Check Firebase custom claims and rules.",true)}});
 function listenAgents(){onValue(ref(db,"agents"),snap=>{agents=snap.val()||{};renderList()},e=>say("save-status","Could not load agents: "+e.message,true))}
