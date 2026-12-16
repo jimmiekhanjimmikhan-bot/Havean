@@ -4,6 +4,22 @@
       ".read": true,
       ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
     },
+    "properties": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+    },
+    "testimonials": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+    },
+    "enquiries": {
+      ".read": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+    },
+    "agentApplications": {
+      ".read": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+    },
     ".read": false,
     ".write": false
   }
