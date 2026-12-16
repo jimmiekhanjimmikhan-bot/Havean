@@ -16,13 +16,23 @@
       ".read": true,
       ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
     },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'shoaibjanax@gmail.com')",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'shoaibjanax@gmail.com')"
+      }
+    },
     "enquiries": {
       ".read": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'",
-      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'shoaibjanax@gmail.com' || (!data.exists() && newData.child('uid').val() === auth.uid))"
+      }
     },
     "agentApplications": {
       ".read": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'",
-      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'shoaibjanax@gmail.com' || (!data.exists() && newData.child('uid').val() === auth.uid))"
+      }
     },
     ".read": false,
     ".write": false
