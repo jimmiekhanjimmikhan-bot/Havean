@@ -2,9 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Haven Realty | Buy, Sell or Rent</title>
-<meta name="claude:search" content="A multi-page real estate brokerage website with home, agents, neighborhoods, services and join pages, plus login, sign up and profile screens. Animated hero with drifting clouds, scroll reveals and illustrated property cards. Resembles an agent-owned brokerage marketing site.">
+<title>Haven Realty — Find a Place to Belong</title>
+<meta name="description" content="Explore homes, discover neighbourhoods and connect with real estate professionals. Haven Realty brings buying, selling and renting into one considered experience.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f1">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://havean-ten.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haven Realty">
+<meta property="og:title" content="Haven Realty — Find a Place to Belong">
+<meta property="og:description" content="Explore homes, discover neighbourhoods and connect with real estate professionals.">
+<meta property="og:url" content="https://havean-ten.vercel.app/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=85">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Haven Realty — Find a Place to Belong">
+<meta name="twitter:description" content="Explore homes, discover neighbourhoods and connect with real estate professionals.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=85">
 <style>
 :root{--bg:#f7f5f1;--sf:#fff;--tx:#16222e;--mu:#5d6b78;--ac:#0e6b5c;--ac2:#e0a43a;--ln:#e2ded6;--hero:#cfe6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1519;--sf:#182027;--tx:#eef2f4;--mu:#9aa8b3;--ac:#3fc0a8;--ac2:#e8b24d;--ln:#2a343c;--hero:#1b3342;color-scheme:dark}}
@@ -268,7 +281,7 @@ var photos=[
 "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
 ];
 var url=photos[Math.abs(seed)%photos.length];
-return '<img src="'+url+'" alt="Real estate property and home interior" loading="lazy" decoding="async" style="width:100%;height:100%;display:block;object-fit:cover">';
+return '<img src="'+url+'" alt="Contemporary real estate property and interior" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80\'" style="width:100%;height:100%;display:block;object-fit:cover">';
 }
 document.querySelectorAll("[data-img]").forEach(function(e){e.innerHTML=art(+e.dataset.img)});
 function fill(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")}
