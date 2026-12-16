@@ -2,7 +2,7 @@
   "rules": {
     "agents": {
       ".read": true,
-      ".write": "auth != null && auth.token.admin === true"
+      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
     },
     ".read": false,
     ".write": false
