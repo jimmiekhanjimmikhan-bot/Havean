@@ -380,7 +380,7 @@ var properties=[
 {id:"h05",title:"Parkside Penthouse",type:"Apartment",area:"Park Avenue",price:625000,beds:3,baths:3,areaSize:"2,100 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",desc:"A bright top-floor residence with a generous terrace and open views across the neighbourhood.",features:["Terrace","Lift","Park views"]},
 {id:"h06",title:"Cedar Lane Retreat",type:"House",area:"Maple Grove",price:540000,beds:4,baths:3,areaSize:"2,700 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600585154526-990dceb4db0d?auto=format&fit=crop&w=1200&q=85",desc:"A peaceful home with flexible family spaces, mature planting and a practical modern layout.",features:["Garden","Home office","Garage"]}
 ];
-function money(n){return "$"+n.toLocaleString("en-US")}
+function money(n,currency){return (currency||"USD")+" "+Number(n||0).toLocaleString("en-US")}
 function savedHomes(){try{return JSON.parse(localStorage.getItem("haven_saved")||"[]")}catch(e){return []}}
 function saveHome(id){var a=savedHomes();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);try{localStorage.setItem("haven_saved",JSON.stringify(a))}catch(e){};renderProperties()}
 function renderProperties(){
@@ -389,7 +389,7 @@ function renderProperties(){
  var list=properties.filter(p=>(!t||p.type===t)&&(!q||[p.title,p.area,p.type,p.desc,p.features.join(" ")].join(" ").toLowerCase().includes(q)));
  if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
  var fav=savedHomes();
- grid.innerHTML=list.length?list.map(p=>'<article class="card property-card"><div class="img"><img src="'+p.img+'" alt="'+p.title+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80&quot;" style="width:100%;height:100%;object-fit:cover"></div><span class="pill">'+p.status+'</span><div class="property-price">'+money(p.price)+'</div><h3>'+p.title+'</h3><p style="margin-top:3px">'+p.area+'</p><div class="property-meta"><span>🛏 '+p.beds+' beds</span><span>▱ '+p.baths+' baths</span><span>'+p.areaSize+'</span></div><div class="property-actions"><button class="btn" onclick="openProperty(\''+p.id+'\')">View property</button><button class="save-btn '+(fav.includes(p.id)?"saved":"")+'" onclick="saveHome(\''+p.id+'\')" aria-label="Save '+p.title+'">'+(fav.includes(p.id)?"♥ Saved":"♡ Save")+'</button></div></article>').join(""):'<div class="empty-state">No homes match those filters. Try another search or clear your filters.</div>';
+ grid.innerHTML=list.length?list.map(p=>'<article class="card property-card"><div class="img"><img src="'+p.img+'" alt="'+p.title+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80&quot;" style="width:100%;height:100%;object-fit:cover"></div><span class="pill">'+p.status+'</span><div class="property-price">'+money(p.price,p.currency)+'</div><h3>'+p.title+'</h3><p style="margin-top:3px">'+p.area+'</p><div class="property-meta"><span>🛏 '+p.beds+' beds</span><span>▱ '+p.baths+' baths</span><span>'+p.areaSize+'</span></div><div class="property-actions"><button class="btn" onclick="openProperty(\''+p.id+'\')">View property</button><button class="save-btn '+(fav.includes(p.id)?"saved":"")+'" onclick="saveHome(\''+p.id+'\')" aria-label="Save '+p.title+'">'+(fav.includes(p.id)?"♥ Saved":"♡ Save")+'</button></div></article>').join(""):'<div class="empty-state">No homes match those filters. Try another search or clear your filters.</div>';
 }
 var lastPropertyFocus=null;
 function openProperty(id){
@@ -407,5 +407,24 @@ $("join-form").addEventListener("submit",function(e){e.preventDefault();jsub()})
 renderProperties();
 
 </script>
-\n<script type="module">\nimport { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";\nimport { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";\nconst firebaseConfig={apiKey:"AIzaSyAG4zQ_tn3KQJcEu5s2hbcXD2Vhmm8rZDA",authDomain:"havean-74940.firebaseapp.com",databaseURL:"https://havean-74940-default-rtdb.firebaseio.com",projectId:"havean-74940",storageBucket:"havean-74940.firebasestorage.app",messagingSenderId:"678291515137",appId:"1:678291515137:web:21399e66e98fa01f361d00",measurementId:"G-X6TQNHFN6Q"};\ntry{const app=initializeApp(firebaseConfig);const db=getDatabase(app);onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(data&&typeof window.renderAgents==="function")window.renderAgents(data)},error=>console.warn("Haven agent directory is using its showcase profiles until Firebase read access is configured.",error));}catch(error){console.warn("Haven Firebase agent directory unavailable; showing showcase profiles.",error)}\n</script>\n</body>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+const firebaseConfig={apiKey:"AIzaSyAG4zQ_tn3KQJcEu5s2hbcXD2Vhmm8rZDA",authDomain:"havean-74940.firebaseapp.com",databaseURL:"https://havean-74940-default-rtdb.firebaseio.com",projectId:"havean-74940",storageBucket:"havean-74940.firebasestorage.app",messagingSenderId:"678291515137",appId:"1:678291515137:web:21399e66e98fa01f361d00",measurementId:"G-X6TQNHFN6Q"};
+try{
+ const app=initializeApp(firebaseConfig),db=getDatabase(app);
+ onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(data&&typeof window.renderAgents==="function")window.renderAgents(data)},error=>console.warn("Haven agents unavailable; showing showcase profiles.",error));
+ let liveProperties=null,catalogEnabled=false;
+ function applyCatalog(){
+  if(!catalogEnabled)return;
+  const raw=liveProperties||{};
+  window.properties=Object.keys(raw).map(id=>{const p=raw[id]||{};return {id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],featured:!!p.featured,active:p.active!==false};}).filter(p=>p.active);
+  window.properties.sort((a,b)=>Number(b.featured)-Number(a.featured));
+  if(typeof window.renderProperties==="function")window.renderProperties();
+ }
+ onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;applyCatalog()});
+ onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};applyCatalog()},error=>console.warn("Haven live listings unavailable; showing showcase properties.",error));
+}catch(error){console.warn("Haven Firebase connection unavailable; showing showcase content.",error)}
+</script>\n</body>
 </html>
