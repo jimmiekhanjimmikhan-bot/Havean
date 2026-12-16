@@ -12,6 +12,10 @@
       ".read": true,
       ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
     },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
+    },
     "enquiries": {
       ".read": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'",
       ".write": "auth != null && auth.token.email === 'shoaibjanax@gmail.com'"
