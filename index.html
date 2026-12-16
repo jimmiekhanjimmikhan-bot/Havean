@@ -163,13 +163,41 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:760px){.property-tools{grid-template-columns:1fr 1fr}.property-tools input{grid-column:1/-1}.modal-grid{grid-template-columns:1fr}.hero{min-height:76vh}.menu-toggle{display:block}.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sf);padding:14px 5vw 22px;border-bottom:1px solid var(--ln);box-shadow:0 14px 20px rgba(0,0,0,.08)}.mobile-menu.open{display:grid;gap:14px}.mobile-menu a{padding:7px 0}.ph{padding-top:68px}}
 @media(max-width:430px){.property-tools{grid-template-columns:1fr}.property-tools input{grid-column:auto}.property-actions .btn{flex:1;text-align:center}.modal-body{padding:20px}}
 
+
+/* Final responsive and interaction polish */
+.img img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.img:hover img,.card:hover .img img{transform:scale(1.045)}
+.quote{min-height:230px;isolation:isolate}
+.quote blockquote{visibility:hidden;pointer-events:none;transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.quote blockquote.on{visibility:visible;pointer-events:auto;transition-delay:0s}
+.menu-toggle{font-size:1.25rem;line-height:1;min-width:42px;min-height:42px;display:none}
+@media(max-width:760px){
+ nav{gap:10px;padding:12px 5vw}
+ nav>a.l{display:none}
+ .menu-toggle{display:inline-grid;place-items:center}
+ #auth .l{display:none}
+ #auth .btn{padding:9px 13px;font-size:.82rem}
+ .mobile-menu{z-index:30}
+ .hero{min-height:76svh;padding:72px 6vw 100px}
+ section{padding-top:68px;padding-bottom:68px}
+ .split{gap:28px}
+ .quote{min-height:250px}
+}
+@media(max-width:430px){
+ .logo{font-size:1.25rem}
+ nav{gap:8px}
+ #auth .btn{padding:8px 11px}
+ .hero h1{font-size:clamp(2.2rem,11vw,3.2rem)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quote{min-height:275px}
+}
 </style>
 </head>
 <body>
 <nav>
 <a class="logo" href="#home">HAVEN</a>
 <a class="l" href="#neighborhoods">Neighborhoods</a><a class="l" href="#agents">Agents</a><a class="l" href="#services">Services</a><a class="l" href="#join">Join</a>
-<span id="auth"></span><button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button><div class="mobile-menu" id="mobile-menu"><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a><a href="#join">Join our team</a><a href="#featured">Explore homes</a></div>
+<span id="auth"></span><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">☰</button><div class="mobile-menu" id="mobile-menu"><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a><a href="#join">Join our team</a><a href="#featured">Explore homes</a></div>
 </nav>
 <main>
 
