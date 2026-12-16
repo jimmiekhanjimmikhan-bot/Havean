@@ -51,7 +51,7 @@ assert(html.includes('rel="icon"'), "Favicon link is missing");
 const assistant = readFileSync(new URL("../assistant.html", import.meta.url), "utf8");
 assert(assistant.includes("Haven AI Property Assistant"), "Dedicated AI assistant page is missing");
 assert(assistant.includes('fetch("/api/assistant"'), "Assistant page does not call the AI endpoint");
-const assistantScripts = [...assistant.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)];
+const assistantScripts = [...assistant.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
 assert(assistantScripts.length > 0, "Assistant page interaction script is missing");
 for (const script of assistantScripts) new Function(script[1]);
 
