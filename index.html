@@ -227,8 +227,9 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <button class="btn" id="clear-filters" type="button">Clear</button>
 </div>
 <div class="grid" id="property-grid" aria-live="polite"></div>
-<p class="demo-note" style="margin-top:24px">Showcase demo: these sample listings, prices and locations are illustrative, not live inventory. Replace them with verified client listings before launch.</p>
+<p class="demo-note" id="listing-note" style="margin-top:24px">Illustrative example properties are clearly identified until live listings are published.</p>
 </div></section>
+<section id="haven-intelligence" style="background:var(--sf)"><div class="wrap"><p style="color:var(--ac);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem">HAVEN INTELLIGENCE</p><h2>Make a smarter property decision.</h2><p>Compare affordability, estimate rental returns and discover homes that fit your priorities. Results are transparent estimates, not financial or valuation guarantees.</p><div class="grid" style="margin-top:24px"><div class="box"><h3>Haven Match</h3><p>Find matching homes using your budget, preferred type and bedroom needs.</p><label for="match-budget">Maximum budget (USD)</label><input id="match-budget" type="number" min="1" placeholder="e.g. 500000"><label for="match-type">Property type</label><select id="match-type"><option value="">Any type</option><option>House</option><option>Apartment</option><option>Villa</option></select><label for="match-beds">Minimum bedrooms</label><select id="match-beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select><button class="btn" id="run-match" type="button" style="margin-top:16px">Find my matches</button><div id="match-results" class="msg" aria-live="polite"></div></div><div class="box"><h3>Rental return calculator</h3><p>Estimate gross yield, net yield and monthly cash flow before making an investment decision.</p><label for="roi-price">Purchase price (USD)</label><input id="roi-price" type="number" min="1" placeholder="e.g. 250000"><label for="roi-rent">Expected monthly rent (USD)</label><input id="roi-rent" type="number" min="0" placeholder="e.g. 1800"><label for="roi-costs">Monthly expenses (USD)</label><input id="roi-costs" type="number" min="0" placeholder="e.g. 350"><label for="roi-down">Down payment (%)</label><input id="roi-down" type="number" min="0" max="100" value="25"><button class="btn" id="run-roi" type="button" style="margin-top:16px">Calculate returns</button><div id="roi-results" class="msg" aria-live="polite"></div></div></div><p class="demo-note" style="margin-top:18px">Haven Match is an explainable rules-based recommendation engine. ROI outputs are estimates based only on entered figures; they do not predict market prices or guarantee returns.</p></div></section>
 <section><div class="wrap split">
 <div class="rv"><h2>Why Haven</h2><p>Life changes, and so do your needs. We do more than list places. We pair you with a local expert who helps you move forward with clarity and confidence.</p></div>
 <div class="rv d1 img" data-img="1"></div></div></section>
@@ -241,18 +242,12 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <div class="steps"><div class="step rv"><h3>Talk to a real person</h3><p>We match you with an expert who listens.</p></div><div class="step rv d1"><h3>Get clarity</h3><p>We define what you truly need.</p></div><div class="step rv d2"><h3>Move forward</h3><p>We find what fits and make it happen.</p></div></div>
 <br><a class="btn rv" href="#neighborhoods">Start Your Search</a></div>
 <div class="rv d1 img" data-img="5"></div></div></section>
-<section style="background:var(--sf)"><div class="wrap"><p class="demo-note" style="text-align:center;margin-bottom:22px">Illustrative showcase figures — not verified company performance.</p><div class="stats">
-<div class="rv"><b data-n="40000">0</b><p>Sample homes closed</p></div><div class="rv d1"><b data-n="900">0</b><p>Sample agent profiles</p></div><div class="rv d2"><b data-n="5">0</b><p>Example markets</p></div><div class="rv d3"><b data-n="98">0</b><p>Illustrative satisfaction</p></div></div></div></section>
+<section style="background:var(--sf)"><div class="wrap"><h2 class="rv">Haven, measured in real time</h2><p>Live totals from the Haven property and agent database. No estimated sales or invented customer results.</p><div class="stats" style="margin-top:24px"><div class="rv"><b id="live-property-count">0</b><p>Published properties</p></div><div class="rv d1"><b id="live-agent-count">0</b><p>Active agents</p></div><div class="rv d2"><b id="live-enquiry-count">0</b><p>Enquiries received</p></div><div class="rv d3"><b id="live-market-count">0</b><p>Areas represented</p></div></div><p class="demo-note" id="stats-status" style="margin-top:16px">Connecting to the Haven live database…</p></div></section>
 <section><div class="wrap split">
 <div class="rv img" data-img="6"></div>
 <div class="rv d1"><p style="color:var(--ac);font-weight:700">For Agents</p><h2>Own your career, do not rent it.</h2><p>In this brand concept, the agent proposition centres on shared growth, useful tools, training and leadership. Replace these statements with verified company policies before launch.</p><br><a class="btn" href="#join">Join The Movement</a></div></div></section>
-<section style="background:var(--sf)"><div class="wrap"><h2 class="rv">What clients say</h2>
-<div class="quote rv" id="q">
-<blockquote class="on">Sample testimonial: the team helped us find an apartment that suited our needs, with clear communication throughout.<cite>Illustrative client story</cite></blockquote>
-<blockquote>Sample testimonial: the selling process felt clear, organised and supportive from start to finish.<cite>Illustrative client story</cite></blockquote>
-<blockquote>Sample testimonial: as first-time buyers, we felt guided throughout the home search.<cite>Illustrative client story</cite></blockquote></div>
-<div class="dots" id="dots" aria-label="Choose testimonial"><button class="dot on" type="button" aria-label="Show sample testimonial 1" aria-pressed="true"></button><button class="dot" type="button" aria-label="Show sample testimonial 2" aria-pressed="false"></button><button class="dot" type="button" aria-label="Show sample testimonial 3" aria-pressed="false"></button></div></div></section>
-<section><div class="wrap"><h2 class="rv">How Haven can help</h2>
+<section style="background:var(--sf)"><div class="wrap"><h2 class="rv">Clarity at every step</h2><div class="grid"><article class="card rv"><h3>Compare with context</h3><p>Review asking prices, property details and fit in one place.</p></article><article class="card rv d1"><h3>Understand the numbers</h3><p>Use transparent affordability and rental-yield estimates before making decisions.</p></article><article class="card rv d2"><h3>Connect to people</h3><p>Browse published agent profiles and send a real enquiry to the Haven team.</p></article></div></div></section>
+
 <div class="grid">
 <div class="card rv"><div class="img" data-img="7"></div><h3>Buy</h3><p>Explore buying support, financing guidance and property services.</p><a class="m" href="#services">Learn more</a></div>
 <div class="card rv d1"><div class="img" data-img="8"></div><h3>Sell</h3><p>Explore presentation, pricing strategy and listing support.</p><a class="m" href="#services">Learn more</a></div>
@@ -277,15 +272,11 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <section><div class="wrap split"><div><h2 class="rv">Why agents choose us</h2><div class="steps"><div class="step rv"><h3>Real equity</h3><p>Illustrative proposition: share in company growth, subject to verified terms.</p></div><div class="step rv d1"><h3>Training and tools</h3><p>Illustrative proposition: training, lead support and technology.</p></div><div class="step rv d2"><h3>Fair splits</h3><p>Illustrative compensation proposition; confirm actual terms before launch.</p></div></div></div>
 <div class="rv d1 img" data-img="10"></div></div></section>
 <section style="padding-top:0"><div class="form" style="margin-top:0"><h2>Apply today</h2>
-<form id="join-form" class="join-form"><label for="jn">Full name</label><input id="jn" name="name" autocomplete="name" required maxlength="100"><label for="je">Email</label><input id="je" name="email" type="email" autocomplete="email" required maxlength="254"><label for="jexp">Years of experience</label><select id="jexp" name="experience"><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select><button class="btn" type="submit">Preview application</button><p class="demo-note" style="margin-top:12px">Showcase only: this form validates your details in the browser. It does not send or store an application.</p><div class="msg" id="jm" role="status" aria-live="polite"></div></form></div></section></div>
+<form id="join-form" class="join-form"><label for="jn">Full name</label><input id="jn" name="name" autocomplete="name" required maxlength="100"><label for="je">Email</label><input id="je" name="email" type="email" autocomplete="email" required maxlength="254"><label for="jexp">Years of experience</label><select id="jexp" name="experience"><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select><button class="btn" type="submit">Submit application</button><p class="demo-note" style="margin-top:12px">Submit an application to the Haven team. Sign in is required.</p><div class="msg" id="jm" role="status" aria-live="polite"></div></form></div></section></div>
 
-<div class="view" id="v-login"><div class="form"><h2>Sign in is coming soon</h2><p>Secure account access is not connected in this showcase. No password is requested or stored. A production launch needs an authentication provider and server-side security rules.</p>
-<div class="demo-note">This demo intentionally does not accept real login credentials.</div>
-<div class="sw">New here? <a href="#signup">Create an account</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
+<div class="view" id="v-login"><div class="form"><h2>Welcome back</h2><p>Sign in to save homes, manage your profile and contact the Haven team.</p><form id="login-form"><label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="email" required><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" minlength="6" required><button class="btn" type="submit">Sign in</button><div class="msg" id="lm" role="status" aria-live="polite"></div></form><div class="sw">New here? <a href="#signup">Create an account</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
 
-<div class="view" id="v-signup"><div class="form"><h2>Accounts are not enabled yet</h2><p>Account creation will be enabled after secure authentication and user-profile storage are configured.</p>
-<div class="demo-note">This demo intentionally does not collect personal details or passwords.</div>
-<div class="sw">Already have an account? <a href="#login">Sign in</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
+<div class="view" id="v-signup"><div class="form"><h2>Create your Haven account</h2><p>Save properties and send enquiries from your own account.</p><form id="signup-form"><label for="signup-name">Full name</label><input id="signup-name" autocomplete="name" required maxlength="100"><label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" required><label for="signup-password">Password (at least 6 characters)</label><input id="signup-password" type="password" autocomplete="new-password" minlength="6" required><button class="btn" type="submit">Create account</button><div class="msg" id="sm" role="status" aria-live="polite"></div></form><div class="sw">Already have an account? <a href="#login">Sign in</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
 
 <div class="view" id="v-profile"><div class="pf">
 <div class="box" style="text-align:center"><div class="av" id="pa"></div><h3 id="pn"></h3><p id="pe"></p><br><button class="btn o" onclick="logout()">Sign Out</button></div>
@@ -295,13 +286,13 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <div id="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel"><button class="modal-close" id="modal-close" aria-label="Close details">×</button><div id="modal-content"></div></div></div>
 </main>
 <footer><div class="g">
-<div><div class="logo">HAVEN</div><p>A real-estate brand concept<br>Contact details to be configured by the buyer</p></div>
+<div><div class="logo">HAVEN</div><p>Property discovery, explainable matching and investment insights.</p></div>
 <div><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a></div>
 <div><a href="#join">Join</a><a href="#login">Sign In</a><a href="#signup">Sign Up</a></div></div>
-<div class="cp">© 2026 Haven Realty. Concept website — sample content for demonstration.</div></footer>
+<div class="cp">© 2026 Haven Realty. Property information and estimates should be independently verified.</div></footer>
 
 <script>
-var U=null,store={};
+var U=null,store={};window.havenRefreshRoute=function(){U=window.havenCurrentUser||null;route()};window.havenSetUser=function(u){U=u;window.havenCurrentUser=u};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return store[k]||null;store[k]=v}}
 function art(seed){
 var photos=[
@@ -345,19 +336,19 @@ var phone=safeText(a.phone||""),email=safeText(a.email||"");
 return '<article class="card agent rv d'+(i%3)+'"><div class="img"><img src="'+photo+'" alt="Portrait of '+name+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80\'"></div><h3>'+name+'</h3><p>'+role+'</p><span class="tag">'+specialty+'</span>'+(experience?'<span class="tag">'+experience+'</span>':'')+(phone?'<a class="m" href="tel:'+phone+'">Call agent</a>':'')+(email?'<a class="m" href="mailto:'+email+'">Email agent</a>':'')+'</article>'
 }).join("");
 }
-renderAgents(demoAgents);window.renderAgents=renderAgents;
+renderAgents([]);window.renderAgents=renderAgents;
 fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Guidance on coordinating with qualified legal professionals."],["Appraisal","Property valuation guidance for informed decisions."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
-function user(){return null}
+function user(){return U||window.havenCurrentUser||null}
 function users(){return {}}
 function $(i){return document.getElementById(i)}
-function signup(){$("sm").textContent="Secure account creation is not enabled in this demo. Connect Firebase or another auth provider before launch."}
-function login(){$("lm").textContent="Secure sign-in is not enabled in this demo. Connect Firebase or another auth provider before launch."}
-function logout(){ls("hv_session","null");location.hash="home"}
-function upd(){var u=user(),us=users(),n=$("un").value.trim();if(!u||!n)return;us[u.email].name=n;ls("hv_users",JSON.stringify(us));$("um").textContent="Saved.";render()}
-function jsub(){var f=$("join-form");if(!f.reportValidity())return;$("jm").style.color="var(--ac)";$("jm").textContent="Your details passed the demo validation. No application was sent. Connect a secure form endpoint to receive applications."}
-function render(){var u=user(),d=u&&users()[u.email];
+function signup(){if(!window.HavenAuth){$("sm").textContent="Authentication is still connecting.";return}window.HavenAuth.signup($("signup-name").value.trim(),$("signup-email").value.trim(),$("signup-password").value).catch(e=>$("sm").textContent=e.message)}
+function login(){if(!window.HavenAuth){$("lm").textContent="Authentication is still connecting.";return}window.HavenAuth.login($("login-email").value.trim(),$("login-password").value).catch(e=>$("lm").textContent=e.message)}
+function logout(){if(window.HavenAuth)window.HavenAuth.logout();location.hash="home"}
+function upd(){var u=user(),n=$("un").value.trim();if(!u||!n)return;if(window.HavenAuth)window.HavenAuth.updateName(n).then(()=>$("um").textContent="Profile updated.").catch(e=>$("um").textContent=e.message)}
+function jsub(){var f=$("join-form");if(!f.reportValidity())return;if(!user()){$("jm").textContent="Please sign in before submitting.";location.hash="signup";return}if(window.HavenAuth)window.HavenAuth.apply({name:$("jn").value.trim(),email:$("je").value.trim(),experience:$("jexp").value}).then(()=>$("jm").textContent="Application sent to the Haven team.").catch(e=>$("jm").textContent=e.message)}
+function render(){var u=user(),d=u;
 $("auth").innerHTML=d?'<a class="btn o" href="#profile">'+d.name.split(" ")[0]+'</a>':'<a class="l" href="#login" style="margin-right:14px">Sign In</a><a class="btn" href="#signup">Sign Up</a>';
-if(d){$("pa").textContent=d.name[0].toUpperCase();$("pn").textContent=d.name;$("pe").textContent=d.email;
+if(d){$("pa").textContent=(d.name||"H")[0].toUpperCase();$("pn").textContent=d.name||"Haven member";$("pe").textContent=d.email||"";$("un").value=d.name||"";
 $("pr").innerHTML='<div class="row"><span>Name</span><b>'+d.name+'</b></div><div class="row"><span>Email</span><b>'+d.email+'</b></div><div class="row"><span>Member since</span><b>'+d.joined+'</b></div><div class="row"><span>Saved searches</span><b>0</b></div>'}}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var b=e.target.querySelector("[data-n]");if(b)count(b)}})},{threshold:.15}):null;
 if(!io)document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});
@@ -366,7 +357,7 @@ function route(){var h=(location.hash||"#home").slice(1),u=user();if(h=="profile
 document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});$("v-"+h).classList.add("on");
 document.querySelectorAll("nav a.l").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+h)});
 render();window.scrollTo(0,0);if(io)document.querySelectorAll("#v-"+h+" .rv:not(.in)").forEach(function(e){io.observe(e)})}
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",route);window.havenRefreshRoute=route;route();$("signup-form").addEventListener("submit",function(e){e.preventDefault();signup()});$("login-form").addEventListener("submit",function(e){e.preventDefault();login()});
 var qi=0,qs=document.querySelectorAll("#q blockquote"),dt=document.querySelectorAll("#dots button");
 function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});dt.forEach(function(d,k){d.classList.toggle("on",k==i);d.setAttribute("aria-pressed",String(k===i))})}
 dt.forEach(function(d,k){d.addEventListener("click",function(){show(k)})});var quoteTimer=window.matchMedia("(prefers-reduced-motion: reduce)").matches?null:setInterval(function(){show((qi+1)%qs.length)},6000);
@@ -404,17 +395,24 @@ $("property-search").addEventListener("input",renderProperties);$("property-type
 $("modal-close").addEventListener("click",closeProperty);$("property-modal").addEventListener("click",function(e){if(e.target===$("property-modal"))closeProperty()});document.addEventListener("keydown",function(e){var modal=$("property-modal");if(!modal.classList.contains("open"))return;if(e.key==="Escape"){closeProperty();return}if(e.key==="Tab"){var items=modal.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])");if(!items.length)return;var first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 $("menu-toggle").addEventListener("click",function(){var m=$("mobile-menu"),open=m.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});$("mobile-menu").querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){$("mobile-menu").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false")})});
 $("join-form").addEventListener("submit",function(e){e.preventDefault();jsub()});
+window.havenProperties=properties;window.renderProperties=renderProperties;
+$("run-match").addEventListener("click",function(){var budget=Number($("match-budget").value),type=$("match-type").value,beds=Number($("match-beds").value);if(!budget||budget<=0){$("match-results").textContent="Enter a valid maximum budget.";return}var ranked=properties.filter(function(p){return p.price<=budget&&(!type||p.type===type)&&Number(p.beds||0)>=beds}).slice(0,3);$("match-results").innerHTML=ranked.length?ranked.map(function(p){return '<div style="padding:9px 0;border-bottom:1px solid var(--ln)"><b>'+safeText(p.title)+'</b><p>'+safeText(p.area)+' · '+money(p.price,p.currency)+' · '+p.beds+' bedrooms</p></div>'}).join(""):"No properties match all selected requirements. Try adjusting your filters."});
+$("run-roi").addEventListener("click",function(){var price=Number($("roi-price").value),rent=Number($("roi-rent").value),costs=Number($("roi-costs").value||0),down=Number($("roi-down").value);if(price<=0||rent<0||costs<0||down<0||down>100){$("roi-results").textContent="Enter valid purchase, rent, expense and down-payment figures.";return}var gross=rent*12/price*100,net=(rent-costs)*12/price*100,equity=price*down/100,roi=equity>0?(rent-costs)*12/equity*100:null;$("roi-results").innerHTML='<div style="padding-top:10px"><b>Gross yield: '+gross.toFixed(2)+'%</b><p>Net yield before financing and tax: '+net.toFixed(2)+'%</p><p>Monthly cash flow before financing and tax: '+money(rent-costs,"USD")+'</p><p>Annual return on down payment: '+(roi===null?"Not available":roi.toFixed(2)+"%")+'</p></div>'});
 renderProperties();
 
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getDatabase, ref, onValue, get, set, update, push } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyAG4zQ_tn3KQJcEu5s2hbcXD2Vhmm8rZDA",authDomain:"havean-74940.firebaseapp.com",databaseURL:"https://havean-74940-default-rtdb.firebaseio.com",projectId:"havean-74940",storageBucket:"havean-74940.firebasestorage.app",messagingSenderId:"678291515137",appId:"1:678291515137:web:21399e66e98fa01f361d00",measurementId:"G-X6TQNHFN6Q"};
 try{
- const app=initializeApp(firebaseConfig),db=getDatabase(app);
- onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(typeof window.renderAgents==="function")window.renderAgents(data||{})},error=>console.warn("Haven agents unavailable; showing showcase profiles.",error));
+ const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
+ onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(typeof window.renderAgents==="function")window.renderAgents(data||{})},error=>console.warn("Haven agents unavailable.",error));
+ onValue(ref(db,"properties"),snapshot=>{const raw=snapshot.val()||{},items=Object.keys(raw).map(id=>{const p=raw[id]||{};return{id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],active:p.active!==false}}).filter(p=>p.active&&p.img);if(items.length){window.properties=items;window.renderProperties();$("listing-note").textContent="Showing live properties published by Haven."}});
+ function liveStats(){Promise.all([get(ref(db,"properties")),get(ref(db,"agents")),get(ref(db,"enquiries"))]).then(function(s){const p=s[0].val()||{},a=s[1].val()||{},e=s[2].val()||{},live=Object.values(p).filter(x=>x&&x.active!==false),agents=Object.values(a).filter(x=>x&&x.active!==false),areas=new Set(live.map(x=>String(x.location||"").trim()).filter(Boolean));$("live-property-count").textContent=live.length;$("live-agent-count").textContent=agents.length;$("live-enquiry-count").textContent=Object.keys(e).length;$("live-market-count").textContent=areas.size;$("stats-status").textContent="Live totals from Firebase · Updated automatically."}).catch(e=>$("stats-status").textContent="Unable to load live totals: "+e.message)}
+ onValue(ref(db,"properties"),liveStats);onValue(ref(db,"agents"),liveStats);onValue(ref(db,"enquiries"),liveStats);
  let liveProperties=null,catalogEnabled=false;
  function applyCatalog(){
   if(!catalogEnabled)return;
@@ -425,6 +423,8 @@ try{
  }
  onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;applyCatalog()});
  onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};applyCatalog()},error=>console.warn("Haven live listings unavailable; showing showcase properties.",error));
-}catch(error){console.warn("Haven Firebase connection unavailable; showing showcase content.",error)}
+}catch(error){console.warn("Haven Firebase connection unavailable.",error);$("stats-status").textContent="Live database is unavailable; live totals could not be loaded."}
+window.HavenAuth={signup:async(name,email,password)=>{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt:new Date().toISOString()});location.hash="profile";return cred.user},login:async(email,password)=>{const cred=await signInWithEmailAndPassword(auth,email,password);location.hash="profile";return cred.user},logout:()=>signOut(auth),updateName:async(name)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in again.");await updateProfile(u,{displayName:name});await update(ref(db,"users/"+u.uid),{name});window.havenSetUser({uid:u.uid,name,email:u.email,joined:u.metadata.creationTime||""})},enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}};
+window.havenSetUser=u=>{window.havenCurrentUser=u};onAuthStateChanged(auth,async u=>{if(u){const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};window.havenSetUser({uid:u.uid,name:p.name||u.displayName||"Haven member",email:u.email,joined:p.createdAt||u.metadata.creationTime||""})}else window.havenSetUser(null);if(window.havenRefreshRoute)window.havenRefreshRoute()});
 </script>\n</body>
 </html>
