@@ -37,21 +37,21 @@ Real Estate, Property, Architecture, Interior Design, Responsive Web Design, UI 
 - [ ] Read each platform's current rules before submitting.
 - [ ] Do not claim an award, nomination or verified business metric before it is officially granted.
 
-## Free showcase targets
-1. Minimal Gallery — https://minimal.gallery/submit/
-   Curated submission; acceptance is not guaranteed.
-2. A' Design Award preliminary review — https://www.designaward.com/
-   Free preliminary score/review; formal award nomination may have separate terms or costs.
-3. SiteInspire — https://www.siteinspire.com/
-   Check its current submission route and criteria before applying.
-4. Land-book — https://land-book.com/
-   Check current submission and editorial requirements.
-5. Lapa Ninja — https://www.lapa.ninja/
-   Check whether the current submission route is free and whether the site fits its landing-page focus.
+## Free showcase and review targets
+1. **Land-book** — https://land-book.com/
+   Free website submissions; editorial review can take a few days to a month. It evaluates design aesthetics, usability, accessibility and content. Acceptance is not guaranteed.
+   Guidelines: https://land-book.com/submission-guidelines
+2. **Minimal Gallery** — https://minimal.gallery/submit/
+   Free curated submission. The site says review can take 1–2 weeks and most submissions are not accepted.
+3. **Lapa Ninja** — https://www.lapa.ninja/
+   Free editorial consideration by email; it is a curated landing-page gallery and does not guarantee a feature. Confirm its current submission contact through its policy page.
+   Policy: https://www.lapa.ninja/policy/
+4. **A' Design Award preliminary review** — https://www.designaward.com/
+   Free preliminary score/review. This is not the same as winning or entering the formal award; check any nomination fees and terms before proceeding.
 
 ## Not a fit right now
-- One Page Love only accepts genuine one-page websites. Haven has multiple sections/pages and should not be submitted unless it is converted into a qualifying one-page experience.
-- Awwwards and CSS Design Awards are paid-entry award platforms; confirm current pricing before paying.
+- **One Page Love** — https://onepagelove.com/submit — accepts only genuine one-page websites. Haven currently has multiple page views, so do not submit it as-is.
+- **Awwwards** and **CSS Design Awards** are paid-entry award platforms; confirm current pricing before paying.
 
 ## Suggested public project title
 Haven Realty — A calmer way to find your place
