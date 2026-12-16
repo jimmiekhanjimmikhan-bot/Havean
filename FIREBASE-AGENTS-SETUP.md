@@ -1,53 +1,35 @@
-# Haven Realty — Firebase Realtime Database setup
+# Haven Realty — Firebase and Admin Portal setup
 
-The public agent directory reads records from the `agents` path in the Firebase Realtime Database project supplied for Haven Realty. If the database is unavailable or has no agent records, the website displays clearly illustrative showcase profiles instead.
+## Connected Firebase project
+- Project ID: `havean-74940`
+- Realtime Database: `https://havean-74940-default-rtdb.firebaseio.com`
+- Public web app configuration is stored in the browser code. Firebase web config is not an admin secret; security comes from Authentication, custom claims and rules.
 
-## Agent record format
+## Public agent directory
+The public website reads `agents` from Realtime Database. Each record supports:
+`name`, `role`, `specialty`, `experience`, `phone`, `email`, `photo`, `photoPath`, `active`.
+Records with `active: false` are hidden. The admin portal uploads JPG, PNG or WebP portraits (up to 5 MB) to Firebase Storage and saves the download URL in the agent record.
 
-Create records under `agents` using a unique key for each agent:
+## Admin portal
+Open `/admin.html`. Sign-in uses Firebase Authentication Email/Password. The portal checks the verified ID token for the custom claim `admin: true`. It does not contain a hard-coded password, and it does not allow visitors to create admin accounts.
 
-```json
-{
-  "agents": {
-    "agent-001": {
-      "name": "Agent Full Name",
-      "role": "Senior Property Consultant",
-      "specialty": "Residential sales",
-      "experience": "8 years",
-      "phone": "+1 555 010 1234",
-      "email": "agent@example.com",
-      "photo": "https://your-image-host.com/agent-portrait.jpg",
-      "active": true
-    }
-  }
-}
+### Required Firebase Console steps
+1. Authentication → Sign-in method → enable Email/Password.
+2. Authentication → Users → add the owner's admin user with a unique email and a strong password. Do not reuse a password shared in chat.
+3. Assign the custom claim `admin: true` to that user's UID using a trusted Admin SDK environment (never browser code). Example Node.js Admin SDK snippet, run only in a private trusted environment:
+
+```js
+await getAuth().setCustomUserClaims("FIREBASE_AUTH_UID", { admin: true });
 ```
 
-Supported photo fields: `photo`, `photoURL`, or `image`. Use a direct HTTPS image URL. The public website renders only records with a name and does not render records with `active: false`.
+4. Re-login to refresh the ID token after the claim is assigned.
+5. Realtime Database → Rules: paste `database.rules.json`.
+6. Storage → Rules: paste `storage.rules`.
+7. Ensure Firebase Storage is enabled for this project and billing/plan requirements are satisfied if Firebase asks.
 
-## Suggested Realtime Database rules
-
-The agent directory is public information, so visitors may read agent profiles. Do not allow public writes. When the secure admin portal is implemented, grant writes only to authenticated administrators using a Firebase custom claim set by a trusted Admin SDK process.
-
-```json
-{
-  "rules": {
-    "agents": {
-      ".read": true,
-      ".write": "auth != null && auth.token.admin === true"
-    }
-  }
-}
-```
-
-Do not set `.write: true`. Do not let users assign their own admin claim or role. These rules intentionally prevent website visitors and ordinary signed-in users from editing agent data.
-
-## Agent photo uploads
-
-The current directory accepts hosted image URLs. Actual file uploads require Firebase Storage to be enabled and Storage Security Rules to be configured. Storage uploads will be added with the secure admin portal; do not make the Storage bucket publicly writable. Until then, upload approved portraits to a trusted image host or Firebase Storage using an administrator workflow and paste the resulting HTTPS download URL into the agent record.
-
-## Important
-
-- Replace all demo agents and portraits with real staff details and photos the business has permission to publish.
-- Configure the Realtime Database rules in Firebase Console before expecting live agent records to load.
-- This update connects only the public agent-directory read. It does not yet implement admin login, agent editing, image upload, property management, or enquiry delivery.
+## Security notes
+- Do not place service-account JSON, private keys or admin passwords in this repository.
+- Do not grant public writes to `agents` or Storage.
+- The current portal manages agent profiles and portraits. It does not yet provide property CRUD, enquiry inbox, agent applications or site-wide content controls.
+- Existing demo agents remain fallback content only when the database has no usable agent records. Replace illustrative names and photos with real staff data and images approved for publication.
+- This setup does not make property enquiries or account sign-in live; those require separate backend work and security review.
