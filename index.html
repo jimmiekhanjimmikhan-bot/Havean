@@ -427,10 +427,14 @@ try{
   }
   updateStatus("Latest updates · Refreshes automatically.");
  }
- onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};updateCatalog()},()=>updateStatus("Some live updates are temporarily unavailable."));
- onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;updateCatalog()},()=>{});
- onValue(ref(db,"agents"),snap=>{const data=snap.val()||{};const list=Array.isArray(data)?data:Object.values(data);updateStat("live-agent-count",list.filter(a=>a&&a.active!==false).length);if(typeof window.renderAgents==="function")window.renderAgents(data);updateStatus("Latest updates · Refreshes automatically.")},()=>updateStatus("Some live updates are temporarily unavailable."));
- onValue(ref(db,"enquiries"),snap=>{const data=snap.val()||{};updateStat("live-enquiry-count",Object.keys(data).length)},()=>{});
+ // Load the home listings first; defer non-critical counters and directories until after the page is interactive.
+ onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};updateCatalog()},()=>updateStatus("Property listings are temporarily unavailable."));
+ const loadSecondaryData=()=>{
+  onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;updateCatalog()},()=>{});
+  onValue(ref(db,"agents"),snap=>{const data=snap.val()||{};const list=Array.isArray(data)?data:Object.values(data);updateStat("live-agent-count",list.filter(a=>a&&a.active!==false).length);if(typeof window.renderAgents==="function")window.renderAgents(data)},()=>{});
+  onValue(ref(db,"enquiries"),snap=>{const data=snap.val()||{};updateStat("live-enquiry-count",Object.keys(data).length)},()=>{});
+ };
+ if("requestIdleCallback" in window)window.requestIdleCallback(loadSecondaryData,{timeout:2500});else window.setTimeout(loadSecondaryData,1200);
 }catch(error){console.warn("Haven live services are temporarily unavailable.",error);updateStatus("Live updates are temporarily unavailable.")}
 if(auth){
  window.HavenAuth={signup:async(name,email,password)=>{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt:new Date().toISOString()});location.hash="profile";return cred.user},login:async(email,password)=>{const cred=await signInWithEmailAndPassword(auth,email,password);location.hash="profile";return cred.user},logout:()=>signOut(auth),updateName:async(name)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in again.");await updateProfile(u,{displayName:name});await update(ref(db,"users/"+u.uid),{name});window.havenSetUser({uid:u.uid,name,email:u.email,joined:u.metadata.creationTime||""})},enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}};
