@@ -69,5 +69,6 @@ form.addEventListener("submit",async event=>{
  finally{button.disabled=false;button.innerHTML='Ask Haven AI <span aria-hidden="true">→</span>'}
 });
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
 </html>
