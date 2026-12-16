@@ -10,13 +10,13 @@ https://havean-ten.vercel.app/
 - Firebase Realtime Database-powered published listings and agent directory, with an admin-only demo-data seeder for 10 fictional properties and 4 fictional agents.
 - Firebase Authentication email/password customer accounts and profile records.
 - Authenticated property enquiries and agent applications stored in Firebase.
-- Dedicated Haven AI Property Assistant page: OpenAI-powered natural-language property discovery and comparisons with pros and cons, using the latest published listings through a server-side endpoint.
+- Dedicated Haven AI Property Assistant page: Google Gemini-powered natural-language property discovery and comparisons with pros and cons, using the latest published listings through a server-side endpoint.
 - Rental return calculator for gross yield, net yield, monthly cash flow and estimated return on down payment.
 - Live property and agent statistics for published properties, active agents, enquiries and represented areas.
 - Separate Firebase-authenticated management portal at `admin.html` for property, agent, enquiry, application and testimonial management.
 
 ## Important technical notes
-Haven AI runs through the Vercel serverless endpoint at `api/assistant.js`. Set `OPENAI_API_KEY` as a Vercel Environment Variable; never put the key in browser code or Git. The assistant retrieves current public property listings server-side and uses OpenAI to understand requests and explain trade-offs. If the key is missing, the assistant page still loads and displays a friendly setup message. The rental calculator is an estimate and does not include financing, tax, vacancy, maintenance surprises or market-price predictions. Example properties are explicitly marked and must not be represented as verified inventory. Live agent/property records and statistics depend on the connected Firebase project.
+Haven AI runs through the Vercel serverless endpoint at `api/assistant.js`. Set `GEMINI_API_KEY` as a Vercel Environment Variable; never put the key in browser code or Git. The assistant retrieves current public property listings server-side and uses Google Gemini to understand requests and explain trade-offs. Visit `/api/assistant` to confirm whether the server sees the environment variable (the endpoint never reveals the key). If the key is missing, the assistant page still loads and displays a friendly setup message. The rental calculator is an estimate and does not include financing, tax, vacancy, maintenance surprises or market-price predictions. Example properties are explicitly marked and must not be represented as verified inventory. Live agent/property records and statistics depend on the connected Firebase project.
 
 ## Firebase launch checklist
 1. In Firebase Authentication, enable the Email/Password provider.
