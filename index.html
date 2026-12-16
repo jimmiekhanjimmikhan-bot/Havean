@@ -191,6 +191,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .quote{min-height:275px}
 }
+
+/* Accessible controls and showcase form */
+.dots button.dot{appearance:none;border:0;padding:0;width:10px;height:10px;border-radius:50%;background:var(--ln);cursor:pointer;transition:width .25s,background .25s}
+.dots button.dot.on{width:28px;border-radius:10px;background:var(--ac)}
+.dots button.dot:focus-visible{outline:3px solid var(--ac2);outline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:2px}
+.join-form{display:grid;gap:4px}
+.join-form .btn{margin-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.quote blockquote{transition:none}.dots button.dot{transition:none}}
 </style>
 </head>
 <body>
@@ -231,17 +241,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="steps"><div class="step rv"><h3>Talk to a real person</h3><p>We match you with an expert who listens.</p></div><div class="step rv d1"><h3>Get clarity</h3><p>We define what you truly need.</p></div><div class="step rv d2"><h3>Move forward</h3><p>We find what fits and make it happen.</p></div></div>
 <br><a class="btn rv" href="#neighborhoods">Start Your Search</a></div>
 <div class="rv d1 img" data-img="5"></div></div></section>
-<section style="background:var(--sf)"><div class="wrap stats">
-<div class="rv"><b data-n="40000">0</b><p>Homes closed</p></div><div class="rv d1"><b data-n="900">0</b><p>Certified agents</p></div><div class="rv d2"><b data-n="5">0</b><p>Cities served</p></div><div class="rv d3"><b data-n="98">0</b><p>Percent satisfaction</p></div></div></section>
+<section style="background:var(--sf)"><div class="wrap"><p class="demo-note" style="text-align:center;margin-bottom:22px">Illustrative showcase figures — not verified company performance.</p><div class="stats">
+<div class="rv"><b data-n="40000">0</b><p>Sample homes closed</p></div><div class="rv d1"><b data-n="900">0</b><p>Sample agent profiles</p></div><div class="rv d2"><b data-n="5">0</b><p>Example markets</p></div><div class="rv d3"><b data-n="98">0</b><p>Illustrative satisfaction</p></div></div></div></section>
 <section><div class="wrap split">
 <div class="rv img" data-img="6"></div>
-<div class="rv d1"><p style="color:var(--ac);font-weight:700">For Agents</p><h2>Own your career, do not rent it.</h2><p>Our agents hold real equity in the company, so they are invested in your outcome. Join a team that gives you the tools, training and leadership to grow.</p><br><a class="btn" href="#join">Join The Movement</a></div></div></section>
+<div class="rv d1"><p style="color:var(--ac);font-weight:700">For Agents</p><h2>Own your career, do not rent it.</h2><p>In this brand concept, the agent proposition centres on shared growth, useful tools, training and leadership. Replace these statements with verified company policies before launch.</p><br><a class="btn" href="#join">Join The Movement</a></div></div></section>
 <section style="background:var(--sf)"><div class="wrap"><h2 class="rv">What clients say</h2>
 <div class="quote rv" id="q">
 <blockquote class="on">They found us a better apartment than we imagined and saved us real money. Fast replies, zero stress.<cite>Sara M.</cite></blockquote>
-<blockquote>Our house sold above asking in two weeks. Clear updates at every step.<cite>Daniel K.</cite></blockquote>
-<blockquote>As first time buyers we felt guided all the way to the keys.<cite>Hina R.</cite></blockquote></div>
-<div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div></section>
+<blockquote>Sample testimonial: the selling process felt clear, organised and supportive from start to finish.<cite>Illustrative client story</cite></blockquote>
+<blockquote>Sample testimonial: as first-time buyers, we felt guided throughout the home search.<cite>Illustrative client story</cite></blockquote></div>
+<div class="dots" id="dots" aria-label="Choose testimonial"><button class="dot on" type="button" aria-label="Show sample testimonial 1" aria-pressed="true"></button><button class="dot" type="button" aria-label="Show sample testimonial 2" aria-pressed="false"></button><button class="dot" type="button" aria-label="Show sample testimonial 3" aria-pressed="false"></button></div></div></section>
 <section><div class="wrap"><h2 class="rv">How Haven can help</h2>
 <div class="grid">
 <div class="card rv"><div class="img" data-img="7"></div><h3>Buy</h3><p>Expert agents backed by mortgage, legal and appraisal pros.</p><a class="m" href="#services">Learn more</a></div>
@@ -263,12 +273,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section><div class="wrap grid" id="sv"></div></section></div>
 
 <div class="view" id="v-join">
-<div class="ph"><h1>Join The Movement</h1><p>Own a part of the brand you build.</p></div>
-<section><div class="wrap split"><div><h2 class="rv">Why agents choose us</h2><div class="steps"><div class="step rv"><h3>Real equity</h3><p>Top performers share in company growth.</p></div><div class="step rv d1"><h3>Training and tools</h3><p>Certification, leads and technology included.</p></div><div class="step rv d2"><h3>Fair splits</h3><p>Keep more of what you earn.</p></div></div></div>
+<div class="ph"><h1>Join The Movement</h1><p>Explore the agent opportunity in this real-estate brand concept.</p></div>
+<section><div class="wrap split"><div><h2 class="rv">Why agents choose us</h2><div class="steps"><div class="step rv"><h3>Real equity</h3><p>Illustrative proposition: share in company growth, subject to verified terms.</p></div><div class="step rv d1"><h3>Training and tools</h3><p>Illustrative proposition: training, lead support and technology.</p></div><div class="step rv d2"><h3>Fair splits</h3><p>Illustrative compensation proposition; confirm actual terms before launch.</p></div></div></div>
 <div class="rv d1 img" data-img="10"></div></div></section>
 <section style="padding-top:0"><div class="form" style="margin-top:0"><h2>Apply today</h2>
-<label>Full name</label><input id="jn"><label>Email</label><input id="je" type="email"><label>Years of experience</label><select><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select>
-<button class="btn" onclick="jsub()">Send application</button><div class="msg" id="jm"></div></div></section></div>
+<form id="join-form" class="join-form"><label for="jn">Full name</label><input id="jn" name="name" autocomplete="name" required maxlength="100"><label for="je">Email</label><input id="je" name="email" type="email" autocomplete="email" required maxlength="254"><label for="jexp">Years of experience</label><select id="jexp" name="experience"><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select><button class="btn" type="submit">Preview application</button><p class="demo-note" style="margin-top:12px">Showcase only: this form validates your details in the browser. It does not send or store an application.</p><div class="msg" id="jm" role="status" aria-live="polite"></div></form></div></section></div>
 
 <div class="view" id="v-login"><div class="form"><h2>Welcome back</h2><p>Account access is disabled in this showcase until a secure backend is connected.</p>
 <label>Email</label><input id="le" type="email"><label>Password</label><input id="lp" type="password">
@@ -317,8 +326,8 @@ return '<img src="'+url+'" alt="Contemporary real estate property and interior" 
 document.querySelectorAll("[data-img]").forEach(function(e){e.innerHTML=art(+e.dataset.img)});
 function fill(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")}
 fill("nb",[["Riverside","Quiet streets near the water"],["Old Town","Historic homes and cafes"],["Hillcrest","Family houses with gardens"],["Central Park Row","Walkable and lively"],["Lakeview","Open views and new towers"],["Maple Grove","Green and school friendly"]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+11)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#agents">Find an agent</a></div>'});
-fill("ag",[["Ayesha Khan","Buying and renting"],["Daniel Ross","Luxury sales"],["Maria Lopez","First time buyers"],["Omar Siddiqui","Investment"],["Julia Chen","Rentals"],["Tom Baker","Development"]],function(a,i){return '<div class="card agent rv d'+(i%3)+'"><div class="img">'+art(i+21)+'</div><h3>'+a[0]+'</h3><span class="tag">'+a[1]+'</span><span class="tag">Certified</span></div>'});
-fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Contracts reviewed by real attorneys."],["Appraisal","Accurate valuations you can trust."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
+fill("ag",[["Ayesha Khan","Buying and renting"],["Daniel Ross","Luxury sales"],["Maria Lopez","First time buyers"],["Omar Siddiqui","Investment"],["Julia Chen","Rentals"],["Tom Baker","Development"]],function(a,i){return '<div class="card agent rv d'+(i%3)+'"><div class="img">'+art(i+21)+'</div><h3>'+a[0]+'</h3><span class="tag">'+a[1]+'</span><span class="tag">Demo profile</span></div>'});
+fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Guidance on coordinating with qualified legal professionals."],["Appraisal","Property valuation guidance for informed decisions."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
 function user(){return null}
 function users(){return {}}
 function $(i){return document.getElementById(i)}
@@ -326,21 +335,22 @@ function signup(){$("sm").textContent="Secure account creation is not enabled in
 function login(){$("lm").textContent="Secure sign-in is not enabled in this demo. Connect Firebase or another auth provider before launch."}
 function logout(){ls("hv_session","null");location.hash="home"}
 function upd(){var u=user(),us=users(),n=$("un").value.trim();if(!u||!n)return;us[u.email].name=n;ls("hv_users",JSON.stringify(us));$("um").textContent="Saved.";render()}
-function jsub(){$("jm").style.color="var(--ac)";$("jm").textContent=($("jn").value&&$("je").value)?"Thank you. We will contact you soon.":"Please fill your name and email."}
+function jsub(){var f=$("join-form");if(!f.reportValidity())return;$("jm").style.color="var(--ac)";$("jm").textContent="Your details passed the demo validation. No application was sent. Connect a secure form endpoint to receive applications."}
 function render(){var u=user(),d=u&&users()[u.email];
 $("auth").innerHTML=d?'<a class="btn o" href="#profile">'+d.name.split(" ")[0]+'</a>':'<a class="l" href="#login" style="margin-right:14px">Sign In</a><a class="btn" href="#signup">Sign Up</a>';
 if(d){$("pa").textContent=d.name[0].toUpperCase();$("pn").textContent=d.name;$("pe").textContent=d.email;
 $("pr").innerHTML='<div class="row"><span>Name</span><b>'+d.name+'</b></div><div class="row"><span>Email</span><b>'+d.email+'</b></div><div class="row"><span>Member since</span><b>'+d.joined+'</b></div><div class="row"><span>Saved searches</span><b>0</b></div>'}}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var b=e.target.querySelector("[data-n]");if(b)count(b)}})},{threshold:.15});
+var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var b=e.target.querySelector("[data-n]");if(b)count(b)}})},{threshold:.15}):null;
+if(!io)document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});
 function count(b){var t=+b.dataset.n,s=0,st=Math.max(1,Math.ceil(t/40)),iv=setInterval(function(){s=Math.min(t,s+st);b.textContent=s.toLocaleString();if(s>=t)clearInterval(iv)},25)}
 function route(){var h=(location.hash||"#home").slice(1),u=user();if(h=="profile"&&!u)h="login";if(!$("v-"+h))h="home";
 document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});$("v-"+h).classList.add("on");
 document.querySelectorAll("nav a.l").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+h)});
-render();window.scrollTo(0,0);document.querySelectorAll("#v-"+h+" .rv:not(.in)").forEach(function(e){io.observe(e)})}
+render();window.scrollTo(0,0);if(io)document.querySelectorAll("#v-"+h+" .rv:not(.in)").forEach(function(e){io.observe(e)})}
 window.addEventListener("hashchange",route);route();
-var qi=0,qs=document.querySelectorAll("#q blockquote"),dt=document.querySelectorAll("#dots i");
-function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});dt.forEach(function(d,k){d.classList.toggle("on",k==i)})}
-dt.forEach(function(d,k){d.onclick=function(){show(k)}});setInterval(function(){show((qi+1)%qs.length)},4000);
+var qi=0,qs=document.querySelectorAll("#q blockquote"),dt=document.querySelectorAll("#dots button");
+function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});dt.forEach(function(d,k){d.classList.toggle("on",k==i);d.setAttribute("aria-pressed",String(k===i))})}
+dt.forEach(function(d,k){d.addEventListener("click",function(){show(k)})});var quoteTimer=window.matchMedia("(prefers-reduced-motion: reduce)").matches?null:setInterval(function(){show((qi+1)%qs.length)},6000);
 
 /* Sample listing explorer: client-side demo interactions, no backend dependency */
 var properties=[
