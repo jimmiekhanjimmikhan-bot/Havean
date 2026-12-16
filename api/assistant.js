@@ -1,7 +1,7 @@
 // Haven AI endpoint powered by Google Gemini.
 // Property records and provider credentials stay server-side.
 const LISTINGS_URL = "https://havean-74940-default-rtdb.firebaseio.com/properties.json";
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.8-flash";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
