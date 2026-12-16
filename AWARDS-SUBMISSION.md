@@ -1,65 +1,50 @@
-# Haven Realty — Website Showcase Submission Kit
+# Haven Realty — PropTech Project Brief
 
-## Live project
+## Project
 - Website: https://havean-ten.vercel.app/
 - Source: https://github.com/jimmiekhanjimmikhan-bot/Havean
-- Project category: Real Estate / Property
-- Format: Responsive multi-page-style single-document website experience
+- Category: PropTech / Real Estate
+- Core technologies: HTML, CSS, JavaScript, Firebase Authentication, Firebase Realtime Database and Firebase Storage.
 
 ## Short description
-Haven Realty is a contemporary real-estate website concept designed to make the property journey feel clear, welcoming and considered. Visitors can explore property experiences, neighbourhoods, agents and services through a calm editorial visual system, responsive layouts and lightweight interactions.
+Haven Realty is a data-connected property discovery experience that helps people compare homes, understand rental-return estimates and contact property professionals. Its distinctive feature is an explainable property-matching engine that ranks available examples against a buyer's budget, preferred property type and bedroom needs.
 
-## Extended description
-Haven Realty brings buying, selling and renting into one cohesive digital experience. A warm neutral palette, deep green accents, editorial typography and property-led imagery create a confident visual identity. The interface includes responsive navigation, neighbourhood and agent discovery, service exploration, property browsing interactions, saved-property UI, testimonials and an agent-join journey.
+## Problem
+Property portals often make users browse large catalogues without helping them understand whether a property fits their actual needs or whether the rental numbers make sense. Haven combines discovery with transparent decision-support tools.
 
-## Design highlights
-- Editorial typography and restrained colour palette
-- Responsive layouts for desktop and mobile
-- Property-focused image cards and detail presentation
-- Scroll reveal and page transition motion
-- Accessible testimonial controls and keyboard-friendly property modal
-- Clear pathways for buyers, sellers, renters and agents
-- Keyboard focus styling and reduced-motion support
+## What makes it different
+- **Haven Match:** deterministic, explainable recommendations based on a buyer's stated budget and property requirements. Each result is filtered by clear criteria rather than an opaque score.
+- **Rental return calculator:** calculates gross yield, net yield before financing and tax, estimated monthly cash flow and annual return on down payment from user-entered assumptions.
+- **Live property and agent data:** published inventory and agent profiles are read from Firebase rather than invented company totals.
+- **Authenticated workflows:** customer accounts, profile records, property enquiries and agent applications use Firebase Authentication and Realtime Database.
+- **Admin operations:** a separate Firebase-authenticated management portal maintains properties, agent profiles, enquiries and applications.
 
-## Honest functionality note
-This is currently a front-end showcase. Secure authentication, saved-property cloud sync, delivery of real enquiries and agent application processing require a production backend and are not live. The join form currently performs browser-side validation only. Property enquiry previews remain in the visitor's browser. Sign-in and sign-up intentionally do not request passwords. Statistics, agent profiles and testimonials are sample presentation content, explicitly identified as illustrative, and must not be represented as verified company results.
+## Technical architecture
+- Static responsive frontend hosted on Vercel.
+- Firebase Authentication for email/password identity.
+- Firebase Realtime Database for customer profiles, property listings, agent profiles, enquiries and applications.
+- Firebase Storage for property and agent images.
+- Realtime listeners update published property/agent content and live totals.
+- Database security rules restrict customer profile access to the owner and allow customers to create only their own authenticated enquiry/application records; admin access is restricted to the configured admin email.
 
-## Suggested tags
-Real Estate, Property, Architecture, Interior Design, Responsive Web Design, UI Design, UX Design, Front-End Development.
+## Honest scope and limitations
+Haven Match is a rules-based recommendation engine, not a generative-AI integration. The calculator provides estimates only and does not forecast property prices or guarantee investment returns. Example property cards remain clearly labelled as illustrative until the owner publishes verified listings. No homes-closed, satisfaction, customer or sales achievements are claimed. The project has not been tailored to a particular Devpost hackathon because its event theme and sponsor requirements have not yet been specified.
 
-## Submission checklist
-- [ ] Confirm the live website opens on desktop and mobile.
-- [ ] Check every navigation item, button, filter and modal.
-- [ ] Replace any sample business claims with verified information or clearly label them as demo content.
-- [ ] Capture a full-page desktop screenshot.
-- [ ] Capture mobile screenshots showing the hero, property discovery, agent section and footer.
-- [ ] Prepare a 30–60 second screen recording showing responsive interactions.
-- [ ] Credit the actual designer and developer accurately.
-- [ ] Read each platform's current rules before submitting.
-- [ ] Do not claim an award, nomination or verified business metric before it is officially granted.
+## Demo walkthrough
+1. Browse the property catalogue and open a property detail.
+2. Use Haven Match with a budget, type and bedroom requirement.
+3. Enter purchase price, rent, expenses and down-payment assumptions in the rental calculator.
+4. Create a customer account and sign in.
+5. Submit a property enquiry or agent application.
+6. Sign in to the admin portal and review the incoming record; publish listings and agent profiles.
 
-## Free showcase and review targets
-1. **Land-book** — https://land-book.com/
-   Free website submissions; editorial review can take a few days to a month. It evaluates design aesthetics, usability, accessibility and content. Acceptance is not guaranteed.
-   Guidelines: https://land-book.com/submission-guidelines
-2. **Minimal Gallery** — https://minimal.gallery/submit/
-   Free curated submission. The site says review can take 1–2 weeks and most submissions are not accepted.
-3. **Lapa Ninja** — https://www.lapa.ninja/
-   Free editorial consideration by email; it is a curated landing-page gallery and does not guarantee a feature. Confirm its current submission contact through its policy page.
-   Policy: https://www.lapa.ninja/policy/
-4. **A' Design Award preliminary review** — https://www.designaward.com/
-   Free preliminary score/review. This is not the same as winning or entering the formal award; check any nomination fees and terms before proceeding.
+## Before submitting to a specific hackathon
+- Confirm the event's exact theme, judging rubric, deadline and sponsor API requirements.
+- Integrate a sponsor tool only where it improves the product and can be demonstrated reliably.
+- Publish the Firebase database rules and enable Email/Password authentication.
+- Add verified property and agent records; remove illustrative inventory from the public demo if no real records are approved.
+- Record a 60–90 second demo and include architecture and testing notes.
+- Do not claim awards, verified metrics, or AI capabilities that are not implemented.
 
-## Not a fit right now
-- **One Page Love** — https://onepagelove.com/submit — accepts only genuine one-page websites. Haven currently has multiple page views, so do not submit it as-is.
-- **Awwwards** and **CSS Design Awards** are paid-entry award platforms; confirm current pricing before paying.
-
-## Suggested public project title
-Haven Realty — A calmer way to find your place
-
-## Suggested social caption
-Introducing Haven Realty — a responsive real-estate web experience built around clear property discovery, neighbourhood exploration and a warm editorial visual identity. Explore the live concept: https://havean-ten.vercel.app/
-
-## Technical quality checks
-- A lightweight Node.js smoke test checks required page elements, duplicate IDs, inline JavaScript syntax and key metadata.
-- GitHub Actions runs the smoke test on pushes to `main` and pull requests.
+## Project tags
+PropTech, Real Estate, Firebase, Property Matching, Investment Calculator, JavaScript, Responsive Design.
