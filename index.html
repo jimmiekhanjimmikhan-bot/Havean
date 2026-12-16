@@ -279,15 +279,13 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <section style="padding-top:0"><div class="form" style="margin-top:0"><h2>Apply today</h2>
 <form id="join-form" class="join-form"><label for="jn">Full name</label><input id="jn" name="name" autocomplete="name" required maxlength="100"><label for="je">Email</label><input id="je" name="email" type="email" autocomplete="email" required maxlength="254"><label for="jexp">Years of experience</label><select id="jexp" name="experience"><option>Less than 1</option><option>1 to 3</option><option>4 to 10</option><option>10 plus</option></select><button class="btn" type="submit">Preview application</button><p class="demo-note" style="margin-top:12px">Showcase only: this form validates your details in the browser. It does not send or store an application.</p><div class="msg" id="jm" role="status" aria-live="polite"></div></form></div></section></div>
 
-<div class="view" id="v-login"><div class="form"><h2>Welcome back</h2><p>Account access is disabled in this showcase until a secure backend is connected.</p>
-<label>Email</label><input id="le" type="email"><label>Password</label><input id="lp" type="password">
-<button class="btn" onclick="login()">Sign In</button><div class="msg" id="lm"></div>
-<div class="sw">New here? <a href="#signup">Create an account</a></div></div></div>
+<div class="view" id="v-login"><div class="form"><h2>Sign in is coming soon</h2><p>Secure account access is not connected in this showcase. No password is requested or stored. A production launch needs an authentication provider and server-side security rules.</p>
+<div class="demo-note">This demo intentionally does not accept real login credentials.</div>
+<div class="sw">New here? <a href="#signup">Create an account</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
 
-<div class="view" id="v-signup"><div class="form"><h2>Create account</h2><p>Create a secure account after connecting your preferred authentication provider.</p>
-<label>Full name</label><input id="sn"><label>Email</label><input id="se" type="email"><label>Password</label><input id="sp" type="password">
-<button class="btn" onclick="signup()">Sign Up</button><div class="msg" id="sm"></div>
-<div class="sw">Already registered? <a href="#login">Sign in</a></div></div></div>
+<div class="view" id="v-signup"><div class="form"><h2>Accounts are not enabled yet</h2><p>Account creation will be enabled after secure authentication and user-profile storage are configured.</p>
+<div class="demo-note">This demo intentionally does not collect personal details or passwords.</div>
+<div class="sw">Already have an account? <a href="#login">Sign in</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
 
 <div class="view" id="v-profile"><div class="pf">
 <div class="box" style="text-align:center"><div class="av" id="pa"></div><h3 id="pn"></h3><p id="pe"></p><br><button class="btn o" onclick="logout()">Sign Out</button></div>
@@ -384,6 +382,7 @@ function closeProperty(){$("property-modal").classList.remove("open");document.b
 $("property-search").addEventListener("input",renderProperties);$("property-type").addEventListener("change",renderProperties);$("property-sort").addEventListener("change",renderProperties);$("clear-filters").addEventListener("click",function(){$("property-search").value="";$("property-type").value="";$("property-sort").value="featured";renderProperties()});
 $("modal-close").addEventListener("click",closeProperty);$("property-modal").addEventListener("click",function(e){if(e.target===$("property-modal"))closeProperty()});document.addEventListener("keydown",function(e){var modal=$("property-modal");if(!modal.classList.contains("open"))return;if(e.key==="Escape"){closeProperty();return}if(e.key==="Tab"){var items=modal.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])");if(!items.length)return;var first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 $("menu-toggle").addEventListener("click",function(){var m=$("mobile-menu"),open=m.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});$("mobile-menu").querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){$("mobile-menu").classList.remove("open");$("menu-toggle").setAttribute("aria-expanded","false")})});
+$("join-form").addEventListener("submit",function(e){e.preventDefault();jsub()});
 renderProperties();
 
 </script>
