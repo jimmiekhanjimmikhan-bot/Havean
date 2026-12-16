@@ -410,24 +410,33 @@ const firebaseConfig={apiKey:"AIzaSyAG4zQ_tn3KQJcEu5s2hbcXD2Vhmm8rZDA",authDomai
 let app,db,auth;
 try{
  app=initializeApp(firebaseConfig);db=getDatabase(app);auth=getAuth(app);
- onValue(ref(db,"agents"),snapshot=>{const data=snapshot.val();if(typeof window.renderAgents==="function")window.renderAgents(data||{})},error=>console.warn("Haven agents unavailable.",error));
- onValue(ref(db,"properties"),snapshot=>{const raw=snapshot.val()||{},items=Object.keys(raw).map(id=>{const p=raw[id]||{};return{id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],monthlyRent:Number(p.monthlyRent||0),schoolDistanceKm:Number(p.schoolDistanceKm??99),rentalYield:Number(p.rentalYield||0),demo:!!p.demo,active:p.active!==false}}).filter(p=>p.active&&p.img);if(items.length){window.properties=items;window.renderProperties();$("listing-note").textContent="Showing live properties published by Haven."}});
- function liveStats(){Promise.all([get(ref(db,"properties")),get(ref(db,"agents")),get(ref(db,"enquiries"))]).then(function(s){const p=s[0].val()||{},a=s[1].val()||{},e=s[2].val()||{},live=Object.values(p).filter(x=>x&&x.active!==false),agents=Object.values(a).filter(x=>x&&x.active!==false),areas=new Set(live.map(x=>String(x.location||"").trim()).filter(Boolean));$("live-property-count").textContent=live.length;$("live-agent-count").textContent=agents.length;$("live-enquiry-count").textContent=Object.keys(e).length;$("live-market-count").textContent=areas.size;$("stats-status").textContent="Latest updates · Refreshes automatically."}).catch(e=>$("stats-status").textContent="Live updates are temporarily unavailable.")}
- onValue(ref(db,"properties"),liveStats);onValue(ref(db,"agents"),liveStats);onValue(ref(db,"enquiries"),liveStats);
- let liveProperties=null,catalogEnabled=false;
- function applyCatalog(){
-  if(!catalogEnabled)return;
-  const raw=liveProperties||{};
-  window.properties=Object.keys(raw).map(id=>{const p=raw[id]||{};return {id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],monthlyRent:Number(p.monthlyRent||0),schoolDistanceKm:Number(p.schoolDistanceKm??99),rentalYield:Number(p.rentalYield||0),demo:!!p.demo,featured:!!p.featured,active:p.active!==false};}).filter(p=>p.active);
-  window.properties.sort((a,b)=>Number(b.featured)-Number(a.featured));
-  if(typeof window.renderProperties==="function")window.renderProperties();
+ let liveProperties={},catalogEnabled=false;
+ function updateStat(id,value){const el=document.getElementById(id);if(el)el.textContent=String(value)}
+ function updateStatus(message){const el=document.getElementById("stats-status");if(el)el.textContent=message}
+ function updateCatalog(){
+  const raw=liveProperties;
+  const items=Object.keys(raw).map(id=>{const p=raw[id]||{};return{id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],monthlyRent:Number(p.monthlyRent||0),schoolDistanceKm:Number(p.schoolDistanceKm??99),rentalYield:Number(p.rentalYield||0),demo:!!p.demo,featured:!!p.featured,active:p.active!==false}}).filter(p=>p.active);
+  updateStat("live-property-count",items.length);
+  const areas=new Set(items.map(p=>p.area.trim()).filter(Boolean));updateStat("live-market-count",areas.size);
+  if(items.some(p=>p.img)){
+   const display=items.filter(p=>p.img);
+   window.properties=display;
+   if(catalogEnabled)window.properties.sort((a,b)=>Number(b.featured)-Number(a.featured));
+   window.renderProperties();
+   const note=document.getElementById("listing-note");if(note)note.textContent="Explore the latest homes published by Haven.";
+  }
+  updateStatus("Latest updates · Refreshes automatically.");
  }
- onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;applyCatalog()});
- onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};applyCatalog()},error=>console.warn("Haven live listings unavailable; showing showcase properties.",error));
-}catch(error){console.warn("Haven Firebase connection unavailable.",error);$("stats-status").textContent="Live updates are temporarily unavailable."}
+ onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};updateCatalog()},()=>updateStatus("Some live updates are temporarily unavailable."));
+ onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;updateCatalog()},()=>{});
+ onValue(ref(db,"agents"),snap=>{const data=snap.val()||{};const list=Array.isArray(data)?data:Object.values(data);updateStat("live-agent-count",list.filter(a=>a&&a.active!==false).length);if(typeof window.renderAgents==="function")window.renderAgents(data);updateStatus("Latest updates · Refreshes automatically.")},()=>updateStatus("Some live updates are temporarily unavailable."));
+ onValue(ref(db,"enquiries"),snap=>{const data=snap.val()||{};updateStat("live-enquiry-count",Object.keys(data).length)},()=>{});
+}catch(error){console.warn("Haven live services are temporarily unavailable.",error);updateStatus("Live updates are temporarily unavailable.")}
 if(auth){
-window.HavenAuth={signup:async(name,email,password)=>{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt:new Date().toISOString()});location.hash="profile";return cred.user},login:async(email,password)=>{const cred=await signInWithEmailAndPassword(auth,email,password);location.hash="profile";return cred.user},logout:()=>signOut(auth),updateName:async(name)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in again.");await updateProfile(u,{displayName:name});await update(ref(db,"users/"+u.uid),{name});window.havenSetUser({uid:u.uid,name,email:u.email,joined:u.metadata.creationTime||""})},enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}};
-window.havenSetUser=u=>{window.havenCurrentUser=u};onAuthStateChanged(auth,async u=>{if(u){const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};window.havenSetUser({uid:u.uid,name:p.name||u.displayName||"Haven member",email:u.email,joined:p.createdAt||u.metadata.creationTime||""})}else window.havenSetUser(null);if(window.havenRefreshRoute)window.havenRefreshRoute()});
+ window.HavenAuth={signup:async(name,email,password)=>{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt:new Date().toISOString()});location.hash="profile";return cred.user},login:async(email,password)=>{const cred=await signInWithEmailAndPassword(auth,email,password);location.hash="profile";return cred.user},logout:()=>signOut(auth),updateName:async(name)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in again.");await updateProfile(u,{displayName:name});await update(ref(db,"users/"+u.uid),{name});window.havenSetUser({uid:u.uid,name,email:u.email,joined:u.metadata.creationTime||""})},enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}};
+ window.havenSetUser=u=>{window.havenCurrentUser=u};
+ onAuthStateChanged(auth,async u=>{if(u){const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};window.havenSetUser({uid:u.uid,name:p.name||u.displayName||"Haven member",email:u.email,joined:p.createdAt||u.metadata.creationTime||""})}else window.havenSetUser(null);if(window.havenRefreshRoute)window.havenRefreshRoute()});
 }
-</script>\n</body>
+</script>\n<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
 </html>
