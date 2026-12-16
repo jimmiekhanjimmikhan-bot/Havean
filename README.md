@@ -1,31 +1,37 @@
 # Haven Realty
 
-A responsive real-estate website concept for exploring homes, neighbourhoods, agents and services.
+A responsive PropTech experience for property discovery, explainable property matching and rental-investment estimates.
 
 ## Live preview
 https://havean-ten.vercel.app/
 
-## What is included
-- Responsive home page and mobile navigation
-- Neighbourhood, agent, services and join sections
-- Property browsing interface and detail modal
-- Search and filter interactions
-- Saved-property UI (stored only in the visitor's browser)
-- Sign-in and sign-up information screens (authentication is not connected)
-- Scroll reveals, testimonial carousel and responsive image cards
+## Core experience
+- Responsive property discovery with search, filters and detail views.
+- Firebase Realtime Database-powered published listings and agent directory.
+- Firebase Authentication email/password customer accounts and profile records.
+- Authenticated property enquiries and agent applications stored in Firebase.
+- Haven Match: explainable, rules-based property recommendations using budget, property type and bedroom requirements.
+- Rental return calculator for gross yield, net yield, monthly cash flow and estimated return on down payment.
+- Live database statistics for published properties, active agents, enquiries and represented areas.
+- Separate Firebase-authenticated management portal at `admin.html` for property, agent, enquiry, application and testimonial management.
 
-## Important demo limitations
-This repository is a front-end showcase. Authentication, profile persistence, agent applications and real estate enquiries are not connected to a production backend. The sign-in and sign-up screens intentionally do not collect passwords. The agent application form only validates input in the browser; it does not send or store applications. Property enquiry previews are stored only in the visitor's browser. Do not enter real personal information. The displayed business statistics and testimonials are sample showcase content, not independently verified company performance.
+## Important technical notes
+Haven Match is a deterministic recommendation engine, not a generative-AI model. The rental calculator is an estimate and does not include financing, tax, vacancy, maintenance surprises or market-price predictions. Example properties are explicitly marked and must not be represented as verified inventory. Live agent/property records and statistics depend on the connected Firebase project.
+
+## Firebase launch checklist
+1. In Firebase Authentication, enable the Email/Password provider.
+2. Add the production domain and Vercel preview domain to Firebase Authentication authorized domains.
+3. Publish the repository's `database.rules.json` in Firebase Realtime Database Rules. GitHub commits do not publish Firebase rules automatically.
+4. Confirm the admin account `shoaibjanax@gmail.com` exists in Firebase Authentication.
+5. Add verified properties and real agent profiles through `admin.html`.
+6. Test customer registration, sign-in, profile updates, enquiries and agent applications with a non-admin account.
+7. Test admin sign-in and management actions with the admin account.
+
+## Security
+Database rules allow customers to access their own profile and create enquiry/application records tied to their authenticated UID. The admin account retains management access. Review and test the rules in Firebase before accepting real customer data. Firebase web configuration is public by design; never place service-account credentials or private API keys in the browser.
 
 ## Run locally
-Open `index.html` in a browser, or serve the repository with any static web server.
+Serve the repository with a static web server (for example, VS Code Live Server). Firebase Authentication authorized domains must include the local development hostname.
 
-## Deployment
-The project is a static website and can be deployed through Vercel, GitHub Pages or another static hosting provider.
-
-## Credits
-Project: Haven Realty
-Repository: https://github.com/jimmiekhanjimmikhan-bot/Havean
-
-## Production launch blockers
-See [BACKEND-REQUIREMENTS.md](BACKEND-REQUIREMENTS.md) for the exact services and configuration needed before using real accounts, enquiries or agent applications.
+## Source
+https://github.com/jimmiekhanjimmikhan-bot/Havean
