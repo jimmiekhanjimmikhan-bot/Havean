@@ -17,11 +17,12 @@ Haven Realty brings buying, selling and renting into one cohesive digital experi
 - Responsive layouts for desktop and mobile
 - Property-focused image cards and detail presentation
 - Scroll reveal and page transition motion
+- Accessible testimonial controls and keyboard-friendly property modal
 - Clear pathways for buyers, sellers, renters and agents
 - Keyboard focus styling and reduced-motion support
 
 ## Honest functionality note
-This is currently a front-end showcase. Secure authentication, real enquiries, saved-property cloud sync and agent application processing require a production backend and are not live. Any statistics, agent profiles and testimonials shown in the demo are sample presentation content and should not be represented as verified company results.
+This is currently a front-end showcase. Secure authentication, saved-property cloud sync, delivery of real enquiries and agent application processing require a production backend and are not live. The join form currently performs browser-side validation only. Property enquiry previews remain in the visitor's browser. Sign-in and sign-up intentionally do not request passwords. Statistics, agent profiles and testimonials are sample presentation content, explicitly identified as illustrative, and must not be represented as verified company results.
 
 ## Suggested tags
 Real Estate, Property, Architecture, Interior Design, Responsive Web Design, UI Design, UX Design, Front-End Development.
@@ -58,3 +59,7 @@ Haven Realty — A calmer way to find your place
 
 ## Suggested social caption
 Introducing Haven Realty — a responsive real-estate web experience built around clear property discovery, neighbourhood exploration and a warm editorial visual identity. Explore the live concept: https://havean-ten.vercel.app/
+
+## Technical quality checks
+- A lightweight Node.js smoke test checks required page elements, duplicate IDs, inline JavaScript syntax and key metadata.
+- GitHub Actions runs the smoke test on pushes to `main` and pull requests.
