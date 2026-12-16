@@ -10,8 +10,8 @@ for (const id of [
   "v-home", "v-neighborhoods", "v-agents", "v-services", "v-join",
   "v-login", "v-signup", "v-profile", "property-grid", "property-modal",
   "property-search", "property-type", "property-sort", "join-form",
-  "menu-toggle", "mobile-menu", "haven-intelligence", "match-budget",
-  "run-match", "roi-price", "run-roi", "live-property-count", "smart-search", "run-smart-search", "smart-search-results",
+  "menu-toggle", "mobile-menu", "haven-intelligence",
+  "roi-price", "run-roi", "live-property-count",
   "login-form", "signup-form"
 ]) {
   assert(ids.includes(id), `Missing required element: #${id}`);
@@ -28,9 +28,11 @@ new Function(firebaseScript.replace(/^\s*import\s+[\s\S]*?;\s*$/gm, ""));
 assert(firebaseScript.includes("createUserWithEmailAndPassword"), "Firebase account creation is missing");
 assert(firebaseScript.includes("signInWithEmailAndPassword"), "Firebase sign-in is missing");
 assert(firebaseScript.includes('ref(db,"enquiries")'), "Firebase enquiry persistence is missing");
-assert(firebaseScript.includes("liveStats"), "Live Firebase statistics are missing");
-assert(html.includes("schoolDistanceKm"), "Assistant school-distance data is missing");
-assert(html.includes("rentalYield"), "Assistant rental-yield data is missing");
+assert(firebaseScript.includes('onValue(ref(db,"properties")'), "Live property updates are missing");
+assert(firebaseScript.includes('onValue(ref(db,"agents")'), "Live agent updates are missing");
+assert(html.includes('href="/assistant.html"'), "Homepage AI assistant link is missing");
+assert(!html.includes("run-match") && !html.includes("run-smart-search"), "Old rules-based property matcher remains");
+assert(!html.includes("Haven Match"), "Old rules-based matching feature remains");
 assert(!html.includes("Replace these statements with verified company policies before launch"), "Outdated company-policy placeholder remains");
 
 for (const phrase of [
@@ -45,6 +47,26 @@ assert(html.includes('name="description"'), "SEO description is missing");
 assert(html.includes('rel="canonical"'), "Canonical URL is missing");
 assert(html.includes('type="application/ld+json"'), "Structured metadata is missing");
 assert(html.includes('rel="icon"'), "Favicon link is missing");
+
+const assistant = readFileSync(new URL("../assistant.html", import.meta.url), "utf8");
+assert(assistant.includes("Haven AI Property Assistant"), "Dedicated AI assistant page is missing");
+assert(assistant.includes('fetch("/api/assistant"'), "Assistant page does not call the AI endpoint");
+const assistantScripts = [...assistant.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)];
+assert(assistantScripts.length > 0, "Assistant page interaction script is missing");
+for (const script of assistantScripts) new Function(script[1]);
+
+const api = readFileSync(new URL("../api/assistant.js", import.meta.url), "utf8");
+assert(api.includes("process.env.OPENAI_API_KEY"), "Server-side OpenAI secret is missing");
+assert(api.includes("LISTINGS_URL"), "Server-side listing retrieval is missing");
+assert(api.includes("api.openai.com/v1/responses"), "OpenAI Responses API call is missing");
+assert(!html.includes("sk-proj-") && !assistant.includes("sk-proj-"), "A private OpenAI key must never be shipped to the browser");
+const apiSyntax = api.replace("export default async function handler", "async function handler");
+new Function("process", apiSyntax);
+
+const serviceWorker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+assert(html.includes('register("/sw.js")'), "Homepage shell caching is not registered");
+assert(assistant.includes('register("/sw.js")'), "Assistant shell caching is not registered");
+assert(serviceWorker.includes('caches.open(CACHE_NAME)'), "Service worker cache setup is missing");
 
 const rules = JSON.parse(readFileSync(new URL("../database.rules.json", import.meta.url), "utf8"));
 assert(rules.rules.users, "Customer profile rules are missing");
