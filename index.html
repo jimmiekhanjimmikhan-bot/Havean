@@ -207,8 +207,8 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <body>
 <nav>
 <a class="logo" href="#home">HAVEN</a>
-<a class="l" href="#neighborhoods">Neighborhoods</a><a class="l" href="#agents">Agents</a><a class="l" href="#services">Services</a><a class="l" href="#join">Join</a><a class="btn o" href="/assistant.html">AI Property Assistant</a>
-<span id="auth"></span><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">☰</button><div class="mobile-menu" id="mobile-menu"><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a><a href="#join">Join our team</a><a href="#featured">Explore homes</a><a href="/assistant.html">AI Property Assistant</a></div>
+<a class="l" href="#neighborhoods">Neighborhoods</a><a class="l" href="#agents">Agents</a><a class="l" href="#services">Services</a><a class="l" href="#design">Custom Home</a><a class="l" href="#join">Join</a><a class="btn o" href="/assistant.html">AI Property Assistant</a>
+<span id="auth"></span><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">☰</button><div class="mobile-menu" id="mobile-menu"><a href="#neighborhoods">Neighborhoods</a><a href="#agents">Agents</a><a href="#services">Services</a><a href="#design">Design Your Custom Home</a><a href="#join">Join our team</a><a href="#featured">Explore homes</a><a href="/assistant.html">AI Property Assistant</a></div>
 </nav>
 <main>
 
@@ -284,6 +284,23 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <div class="box"><h2>Your profile</h2><div id="pr"></div>
 <br><label>Update name</label><input id="un"><button class="btn" style="margin-top:16px" onclick="upd()">Save changes</button><div class="msg" id="um" style="color:var(--ac)"></div></div></div></div>
 
+<div class="view" id="v-design">
+<section class="ph"><div class="wrap"><p style="color:var(--ac);font-weight:800;letter-spacing:.14em">MAKE IT YOURS</p><h1>Design Your Custom Home</h1><p>Share your vision, explore the location and let Haven help you plan the next step.</p></div></section>
+<section><div class="wrap split">
+<div class="box"><h2>Build your home brief</h2><p>Choose the details that matter. Your selections will be prepared as a WhatsApp enquiry.</p>
+<form id="custom-home-form">
+<label for="ch-style">Home style</label><select id="ch-style"><option>Modern contemporary</option><option>Minimalist</option><option>Classic / traditional</option><option>Luxury villa</option><option>Farmhouse</option><option>Coastal</option></select>
+<label for="ch-rooms">Bedrooms</label><select id="ch-rooms"><option>2 bedrooms</option><option selected>3 bedrooms</option><option>4 bedrooms</option><option>5+ bedrooms</option></select>
+<label for="ch-size">Approximate size</label><select id="ch-size"><option>Under 1,500 sq ft</option><option selected>1,500–2,500 sq ft</option><option>2,500–4,000 sq ft</option><option>4,000+ sq ft</option></select>
+<label for="ch-budget">Budget (optional)</label><input id="ch-budget" placeholder="e.g. $350,000">
+<label for="ch-location">Preferred location</label><input id="ch-location" placeholder="City, neighbourhood or address" required>
+<label for="ch-notes">Extra features</label><input id="ch-notes" placeholder="Pool, garden, office, garage…">
+<button class="btn" type="submit" style="width:100%;margin-top:20px">Send my home design brief</button>
+</form></div>
+<div><div class="box"><h2>Explore your location</h2><p>Enter a city or area in your brief to preview it on the map.</p><div style="border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid var(--ln);background:var(--ln)"><iframe id="custom-home-map" title="Map of your preferred home location" src="https://www.google.com/maps?q=world&output=embed" width="100%" height="390" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="demo-note" style="margin-top:12px">Map preview is for location exploration. It does not confirm land ownership, boundaries or property availability.</p></div></div>
+</div></section>
+</div>
+
 <div id="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel"><button class="modal-close" id="modal-close" aria-label="Close details">×</button><div id="modal-content"></div></div></div>
 </main>
 <footer><div class="g">
@@ -354,6 +371,9 @@ $("pr").innerHTML='<div class="row"><span>Name</span><b>'+safeText(d.name||"Have
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var b=e.target.querySelector("[data-n]");if(b)count(b)}})},{threshold:.15}):null;
 if(!io)document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});
 function count(b){var t=+b.dataset.n,s=0,st=Math.max(1,Math.ceil(t/40)),iv=setInterval(function(){s=Math.min(t,s+st);b.textContent=s.toLocaleString();if(s>=t)clearInterval(iv)},25)}
+
+document.getElementById("custom-home-form")?.addEventListener("submit",function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const location=v("ch-location");const msg=["Hello Haven Realty, I would like to plan a custom home.","Style: "+v("ch-style"),"Bedrooms: "+v("ch-rooms"),"Size: "+v("ch-size"),"Budget: "+(v("ch-budget")||"Not specified"),"Preferred location: "+location,"Features: "+(v("ch-notes")||"Not specified")].join("\n");window.open("https://wa.me/923047391349?text="+encodeURIComponent(msg),"_blank","noopener");});
+document.getElementById("ch-location")?.addEventListener("change",function(){const frame=document.getElementById("custom-home-map");if(frame&&this.value.trim())frame.src="https://www.google.com/maps?q="+encodeURIComponent(this.value.trim())+"&output=embed";});
 function route(){var h=(location.hash||"#home").slice(1),u=user();if(h=="profile"&&!u)h="login";if(!$("v-"+h))h="home";
 document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});$("v-"+h).classList.add("on");
 document.querySelectorAll("nav a.l").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+h)});
@@ -442,5 +462,5 @@ if(auth){
  onAuthStateChanged(auth,async u=>{if(u){const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};window.havenSetUser({uid:u.uid,name:p.name||u.displayName||"Haven member",email:u.email,joined:p.createdAt||u.metadata.creationTime||""})}else window.havenSetUser(null);if(window.havenRefreshRoute)window.havenRefreshRoute()});
 }
 </script>\n<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
-</body>
+<script src="/whatsapp.js" defer></script>\n</body>
 </html>
