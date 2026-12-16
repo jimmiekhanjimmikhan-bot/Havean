@@ -11,7 +11,7 @@ for (const id of [
   "v-login", "v-signup", "v-profile", "property-grid", "property-modal",
   "property-search", "property-type", "property-sort", "join-form",
   "menu-toggle", "mobile-menu", "haven-intelligence", "match-budget",
-  "run-match", "roi-price", "run-roi", "live-property-count",
+  "run-match", "roi-price", "run-roi", "live-property-count", "smart-search", "run-smart-search", "smart-search-results",
   "login-form", "signup-form"
 ]) {
   assert(ids.includes(id), `Missing required element: #${id}`);
@@ -29,6 +29,9 @@ assert(firebaseScript.includes("createUserWithEmailAndPassword"), "Firebase acco
 assert(firebaseScript.includes("signInWithEmailAndPassword"), "Firebase sign-in is missing");
 assert(firebaseScript.includes('ref(db,"enquiries")'), "Firebase enquiry persistence is missing");
 assert(firebaseScript.includes("liveStats"), "Live Firebase statistics are missing");
+assert(html.includes("schoolDistanceKm"), "Assistant school-distance data is missing");
+assert(html.includes("rentalYield"), "Assistant rental-yield data is missing");
+assert(!html.includes("Replace these statements with verified company policies before launch"), "Outdated company-policy placeholder remains");
 
 for (const phrase of [
   "Showcase demo", "Illustrative showcase figures",
@@ -47,5 +50,10 @@ const rules = JSON.parse(readFileSync(new URL("../database.rules.json", import.m
 assert(rules.rules.users, "Customer profile rules are missing");
 assert(rules.rules.enquiries, "Enquiry rules are missing");
 assert(rules.rules.agentApplications, "Agent application rules are missing");
+
+const admin = readFileSync(new URL("../admin.html", import.meta.url), "utf8");
+assert(admin.includes("seed-demo-data"), "Admin demo seeder is missing");
+assert((admin.match(/title:"/g) || []).length >= 10, "Ten sample properties are not defined");
+assert((admin.match(/name:"(?:Avery|Jordan|Taylor|Morgan)/g) || []).length >= 4, "Four sample agents are not defined");
 
 console.log("Haven PropTech smoke checks passed.");
