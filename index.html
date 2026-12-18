@@ -56,7 +56,7 @@ section{padding:80px 5vw}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .5s ease,transform .5s ease}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-.hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(var(--hero),var(--bg));padding:80px 5vw 140px}
+.site-loading{position:fixed;z-index:1000;top:0;left:0;right:0;height:3px;overflow:hidden;transition:opacity .25s}.site-loading span{display:block;width:35%;height:100%;background:var(--ac2);animation:site-load 1.15s ease-in-out infinite}@keyframes site-load{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}.site-loading.done{opacity:0;pointer-events:none}.skeleton{position:relative;overflow:hidden;background:var(--ln)!important;border-radius:14px;min-height:150px}.skeleton:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);animation:skeleton-shine 1.25s infinite}@keyframes skeleton-shine{100%{transform:translateX(100%)}}.skeleton-card{padding:14px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}.skeleton-line{height:12px;border-radius:8px;background:var(--ln);margin:14px 0}.skeleton-line.short{width:55%}.is-loading{display:inline-block;min-width:26px;color:transparent!important;background:linear-gradient(90deg,var(--ln),#fff,var(--ln));background-size:200% 100%;animation:skeleton-shine 1.2s infinite;border-radius:6px}.hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(var(--hero),var(--bg));padding:80px 5vw 140px}
 .hero .t{position:relative;z-index:3}
 .hero h1{animation:up .7s .05s ease both}.hero p{animation:up .7s .2s ease both;margin:14px auto 26px;max-width:480px;font-size:1.15rem}.hero .btn{animation:up .7s .35s ease both}
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -206,6 +206,7 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 \n/* Agent directory portraits */\n.agent .img{aspect-ratio:4/4.5;background:var(--ln)}\n.agent .img img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}\n.agent p{margin:8px 20px 0}\n.agent .tag{margin-top:10px}\n</style>
 </head>
 <body>
+<div id="site-loading" class="site-loading" role="status" aria-label="Loading Haven"><span></span></div>
 <nav>
 <a class="logo" href="#home">HAVEN</a>
 <a class="l" href="#neighborhoods">Neighborhoods</a><a class="l" href="#agents">Agents</a><a class="l" href="#services">Services</a><a class="l" href="#design">Custom Home</a><a class="l" href="#join">Join</a><a class="btn o" href="/assistant.html">AI Property Assistant</a>
@@ -229,7 +230,7 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <select id="property-sort" aria-label="Sort properties"><option value="featured">Featured first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
 <button class="btn" id="clear-filters" type="button">Clear</button>
 </div>
-<div class="grid" id="property-grid" aria-live="polite"></div>
+<div class="grid" id="property-grid" aria-live="polite"><div class="skeleton-card"><div class="skeleton"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
 <p class="demo-note" id="listing-note" style="margin-top:24px">Illustrative example properties are clearly identified until live listings are published.</p>
 </div></section>
 <section id="haven-intelligence" style="background:var(--sf)"><div class="wrap split"><div><p style="color:var(--ac);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem">HAVEN INTELLIGENCE</p><h2>Meet your personal property assistant.</h2><p>Describe what matters to you in everyday language. Get AI-powered property comparisons, clear pros and cons, and helpful questions to ask before you decide.</p><br><a class="btn" href="/assistant.html">Open AI Property Assistant</a><p class="demo-note" style="margin-top:16px">Illustrative listings are identified clearly. Always verify property details and availability.</p></div><div class="box"><h3>Rental return calculator</h3><p>Estimate gross yield, net yield and monthly cash flow from your own figures.</p><label for="roi-price">Purchase price (USD)</label><input id="roi-price" type="number" min="1" placeholder="e.g. 250000"><label for="roi-rent">Expected monthly rent (USD)</label><input id="roi-rent" type="number" min="0" placeholder="e.g. 1800"><label for="roi-costs">Monthly expenses (USD)</label><input id="roi-costs" type="number" min="0" placeholder="e.g. 350"><label for="roi-down">Down payment (%)</label><input id="roi-down" type="number" min="0" max="100" value="25"><button class="btn" id="run-roi" type="button" style="margin-top:16px">Calculate returns</button><div id="roi-results" class="msg" aria-live="polite"></div></div></div></section>
@@ -245,7 +246,7 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <div class="steps"><div class="step rv"><h3>Talk to a real person</h3><p>We match you with an expert who listens.</p></div><div class="step rv d1"><h3>Get clarity</h3><p>We define what you truly need.</p></div><div class="step rv d2"><h3>Move forward</h3><p>We find what fits and make it happen.</p></div></div>
 <br><a class="btn rv" href="#neighborhoods">Start Your Search</a></div>
 <div class="rv d1 img" data-img="5"></div></div></section>
-<section style="background:var(--sf)"><div class="wrap"><h2 class="rv">Haven, measured in real time</h2><p>See the latest published homes, active agents and client enquiries at a glance.</p><div class="stats" style="margin-top:24px"><div class="rv"><b id="live-property-count">0</b><p>Published properties</p></div><div class="rv d1"><b id="live-agent-count">0</b><p>Active agents</p></div><div class="rv d2"><b id="live-enquiry-count">0</b><p>Enquiries received</p></div><div class="rv d3"><b id="live-market-count">0</b><p>Areas represented</p></div></div><p class="demo-note" id="stats-status" style="margin-top:16px">Loading the latest Haven updates…</p></div></section>
+<section style="background:var(--sf)"><div class="wrap"><h2 class="rv">Haven, measured in real time</h2><p>See the latest published homes, active agents and client enquiries at a glance.</p><div class="stats" style="margin-top:24px"><div class="rv"><b id="live-property-count" class="is-loading">—</b><p>Published properties</p></div><div class="rv d1"><b id="live-agent-count" class="is-loading">—</b><p>Active agents</p></div><div class="rv d2"><b id="live-enquiry-count" class="is-loading">—</b><p>Enquiries received</p></div><div class="rv d3"><b id="live-market-count" class="is-loading">—</b><p>Areas represented</p></div></div><p class="demo-note" id="stats-status" style="margin-top:16px">Loading the latest Haven updates…</p></div></section>
 <section><div class="wrap split">
 <div class="rv img" data-img="6"></div>
 <div class="rv d1"><p style="color:var(--ac);font-weight:700">For Agents</p><h2>Own your career, do not rent it.</h2><p>Our agent network is built around professional development, responsive client service and responsible property guidance. Partnership details are shared transparently with applicants.</p><br><a class="btn" href="#join">Join The Movement</a></div></div></section>
@@ -264,7 +265,7 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 
 <div class="view" id="v-agents">
 <div class="ph"><h1>Our Agents</h1><p>Certified experts who know the streets, the buildings and the deals.</p></div>
-<section><div class="wrap grid" id="ag"></div></section></div>
+<section><div class="wrap grid" id="ag" aria-live="polite"><div class="skeleton-card"><div class="skeleton"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div><div class="skeleton-card"><div class="skeleton"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div></section></div>
 
 <div class="view" id="v-services">
 <div class="ph"><h1>Services</h1><p>Support that goes well beyond the sale.</p></div>
@@ -334,15 +335,9 @@ return '<img src="'+url+'" alt="Contemporary real estate property and interior" 
 }
 document.querySelectorAll("[data-img]").forEach(function(e){e.innerHTML=art(+e.dataset.img)});
 function fill(id,list,fn){document.getElementById(id).innerHTML=list.map(fn).join("")}
+window.havenMarkLoaded=(function(){var loaded={properties:false,agents:false};return function(key){loaded[key]=true;if(loaded.properties&&loaded.agents){var bar=document.getElementById("site-loading");if(bar)bar.classList.add("done")}}})();
 fill("nb",[["Riverside","Quiet streets near the water"],["Old Town","Historic homes and cafes"],["Hillcrest","Family houses with gardens"],["Central Park Row","Walkable and lively"],["Lakeview","Open views and new towers"],["Maple Grove","Green and school friendly"]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+11)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#agents">Find an agent</a></div>'});
-var demoAgents=[
-{id:"demo-1",name:"Ayesha Khan",specialty:"Buying and renting",role:"Property Consultant",experience:"6 years",phone:"+1 555 010 1001",email:"ayesha@example.com",photo:"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85"},
-{id:"demo-2",name:"Daniel Ross",specialty:"Luxury sales",role:"Senior Property Advisor",experience:"9 years",phone:"+1 555 010 1002",email:"daniel@example.com",photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85"},
-{id:"demo-3",name:"Maria Lopez",specialty:"First-time buyers",role:"Buyer Specialist",experience:"5 years",phone:"+1 555 010 1003",email:"maria@example.com",photo:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"},
-{id:"demo-4",name:"Omar Siddiqui",specialty:"Investment",role:"Investment Consultant",experience:"8 years",phone:"+1 555 010 1004",email:"omar@example.com",photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85"},
-{id:"demo-5",name:"Julia Chen",specialty:"Rentals",role:"Leasing Consultant",experience:"4 years",phone:"+1 555 010 1005",email:"julia@example.com",photo:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=85"},
-{id:"demo-6",name:"Tom Baker",specialty:"Development",role:"Development Advisor",experience:"7 years",phone:"+1 555 010 1006",email:"tom@example.com",photo:"https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85"}
-];
+
 function safeText(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function renderAgents(list){
 var target=$("ag");if(!target)return;
@@ -356,7 +351,7 @@ var phone=safeText(a.phone||""),email=safeText(a.email||"");
 return '<article class="card agent rv d'+(i%3)+'"><div class="img"><img src="'+photo+'" alt="Portrait of '+name+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80\'"></div><h3>'+name+'</h3><p>'+role+'</p><span class="tag">'+specialty+'</span>'+(experience?'<span class="tag">'+experience+'</span>':'')+(phone?'<a class="m" href="tel:'+phone+'">Call agent</a>':'')+(email?'<a class="m" href="mailto:'+email+'">Email agent</a>':'')+'</article>'
 }).join("")||'<div class="empty-state">No agent profiles have been published yet. The Haven team can add verified agents through the management portal.</div>';
 }
-renderAgents([]);window.renderAgents=renderAgents;
+window.renderAgents=renderAgents;
 fill("sv",[["Mortgage Services","Flexible options to secure your home."],["Property Management","We handle details, you enjoy returns."],["Development","Guidance through building and developing."],["Legal Support","Guidance on coordinating with qualified legal professionals."],["Appraisal","Property valuation guidance for informed decisions."],["Staging","Make every listing shine."]],function(a,i){return '<div class="card rv d'+(i%3)+'"><div class="img">'+art(i+31)+'</div><h3>'+a[0]+'</h3><p>'+a[1]+'</p><a class="m" href="#signup">Get started</a></div>'});
 function user(){return U||window.havenCurrentUser||null}
 function users(){return {}}
@@ -386,12 +381,12 @@ function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});d
 dt.forEach(function(d,k){d.addEventListener("click",function(){show(k)})});var quoteTimer=window.matchMedia("(prefers-reduced-motion: reduce)").matches?null:setInterval(function(){show((qi+1)%qs.length)},6000);
 
 /* Sample listing explorer: client-side demo interactions, no backend dependency */
-var properties=[];
+var properties=[];var propertiesReady=false;var propertiesLoadError=false;
 function money(n,currency){return (currency||"USD")+" "+Number(n||0).toLocaleString("en-US")}
 function savedHomes(){try{return JSON.parse(localStorage.getItem("haven_saved")||"[]")}catch(e){return []}}
 function saveHome(id){var a=savedHomes();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);try{localStorage.setItem("haven_saved",JSON.stringify(a))}catch(e){};renderProperties()}
 function renderProperties(){
- var grid=$("property-grid");if(!grid)return;
+ var grid=$("property-grid");if(!grid||!propertiesReady)return;if(propertiesLoadError){grid.innerHTML='<div class="empty-state">Property listings could not load right now. Please refresh in a moment.</div>';return;}
  var q=($("property-search").value||"").trim().toLowerCase(),t=$("property-type").value,sort=$("property-sort").value;
  var list=properties.filter(p=>(!t||p.type===t)&&(!q||[p.title,p.area,p.type,p.desc,p.features.join(" ")].join(" ").toLowerCase().includes(q)));
  if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
@@ -428,9 +423,10 @@ try{
  app=initializeApp(firebaseConfig);db=getDatabase(app);auth=getAuth(app);
  const heroDb=getFirestore(app);getDoc(doc(heroDb,"settings","hero")).then(snap=>{if(!snap.exists())return;const hero=snap.data()||{},heading=document.getElementById("hero-heading"),subheading=document.getElementById("hero-subheading"),button=document.getElementById("hero-button"),media=document.getElementById("hero-media");if(hero.heading&&heading)heading.textContent=hero.heading;if(hero.subheading&&subheading)subheading.textContent=hero.subheading;if(hero.buttonText&&button)button.textContent=hero.buttonText;if(hero.videoUrl||hero.imageUrl){const el=document.createElement(hero.videoUrl?"video":"img");el.className="hero-media";if(hero.videoUrl){el.src=hero.videoUrl;el.autoplay=true;el.muted=true;el.loop=true;el.playsInline=true;el.setAttribute("playsinline","");el.setAttribute("muted","");el.setAttribute("autoplay","");el.setAttribute("loop","")}else{el.src=hero.imageUrl;el.alt="";}media.replaceChildren(el);document.querySelector("#v-home .hero")?.classList.add("has-custom-media");el.addEventListener("error",()=>{el.remove();document.querySelector("#v-home .hero")?.classList.remove("has-custom-media")},{once:true})}}).catch(err=>console.warn("Using the default Haven hero.",err));
  let liveProperties={},catalogEnabled=false;
- function updateStat(id,value){const el=document.getElementById(id);if(el)el.textContent=String(value)}
+ function updateStat(id,value){const el=document.getElementById(id);if(el){el.textContent=String(value);el.classList.remove("is-loading")}}
  function updateStatus(message){const el=document.getElementById("stats-status");if(el)el.textContent=message}
  function updateCatalog(){
+  propertiesReady=true;propertiesLoadError=false;
   const raw=liveProperties;
   const items=Object.keys(raw).map(id=>{const p=raw[id]||{};return{id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],monthlyRent:Number(p.monthlyRent||0),schoolDistanceKm:Number(p.schoolDistanceKm??99),rentalYield:Number(p.rentalYield||0),demo:!!p.demo,featured:!!p.featured,active:p.active!==false}}).filter(p=>p.active);
   updateStat("live-property-count",items.length);
@@ -445,13 +441,11 @@ try{
  }
  // Load the home listings first; defer non-critical counters and directories until after the page is interactive.
  onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};updateCatalog()},()=>updateStatus("Property listings are temporarily unavailable."));
- const loadSecondaryData=()=>{
-  onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;updateCatalog()},()=>{});
-  onValue(ref(db,"agents"),snap=>{const data=snap.val()||{};const list=Array.isArray(data)?data:Object.values(data);updateStat("live-agent-count",list.filter(a=>a&&a.active!==false).length);if(typeof window.renderAgents==="function")window.renderAgents(data)},()=>{});
-  onValue(ref(db,"enquiries"),snap=>{const data=snap.val()||{};updateStat("live-enquiry-count",Object.keys(data).length)},()=>{});
- };
+ onValue(ref(db,"properties"),snap=>{liveProperties=snap.val()||{};updateCatalog();window.havenMarkLoaded&&window.havenMarkLoaded("properties")},()=>{propertiesReady=true;propertiesLoadError=true;renderProperties();updateStatus("Property listings are temporarily unavailable.");window.havenMarkLoaded&&window.havenMarkLoaded("properties")});
+ onValue(ref(db,"agents"),snap=>{const data=snap.val()||{};const list=Array.isArray(data)?data:Object.values(data);updateStat("live-agent-count",list.filter(a=>a&&a.active!==false).length);if(typeof window.renderAgents==="function")window.renderAgents(data);window.havenMarkLoaded&&window.havenMarkLoaded("agents")},()=>{if(typeof window.renderAgents==="function")window.renderAgents([]);window.havenMarkLoaded&&window.havenMarkLoaded("agents")});
+ const loadSecondaryData=()=>{onValue(ref(db,"settings/propertyCatalogEnabled"),snap=>{catalogEnabled=snap.val()===true;updateCatalog()},()=>{});onValue(ref(db,"enquiries"),snap=>{const data=snap.val()||{};updateStat("live-enquiry-count",Object.keys(data).length)},()=>updateStat("live-enquiry-count","—"))};
  if("requestIdleCallback" in window)window.requestIdleCallback(loadSecondaryData,{timeout:2500});else window.setTimeout(loadSecondaryData,1200);
-}catch(error){console.warn("Haven live services are temporarily unavailable.",error);updateStatus("Live updates are temporarily unavailable.")}
+}catch(error){console.warn("Haven live services are temporarily unavailable.",error);propertiesReady=true;propertiesLoadError=true;renderProperties();if(typeof window.renderAgents==="function")window.renderAgents([]);updateStatus("Live updates are temporarily unavailable.");window.havenMarkLoaded&&window.havenMarkLoaded("properties");window.havenMarkLoaded&&window.havenMarkLoaded("agents")}
 if(auth){
  window.HavenAuth={signup:async(name,email,password)=>{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt:new Date().toISOString()});location.hash="profile";return cred.user},login:async(email,password)=>{const cred=await signInWithEmailAndPassword(auth,email,password);location.hash="profile";return cred.user},logout:()=>signOut(auth),updateName:async(name)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in again.");await updateProfile(u,{displayName:name});await update(ref(db,"users/"+u.uid),{name});window.havenSetUser({uid:u.uid,name,email:u.email,joined:u.metadata.creationTime||""})},enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}};
  window.havenSetUser=u=>{window.havenCurrentUser=u};
