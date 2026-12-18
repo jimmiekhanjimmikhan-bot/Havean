@@ -56,9 +56,11 @@ const assistantScriptEnd = assistant.indexOf("</script>", assistantScriptStart);
 assert(assistantScriptStart >= 0 && assistantScriptEnd > assistantScriptStart, "Assistant page interaction script is missing");
 new Function(assistant.slice(assistantScriptStart + 8, assistantScriptEnd));
 const api = readFileSync(new URL("../api/assistant.js", import.meta.url), "utf8");
-assert(api.includes("process.env.OPENAI_API_KEY"), "Server-side OpenAI secret is missing");
+assert(api.includes("process.env.GEMINI_API_KEY"), "Server-side Gemini secret is missing");
 assert(api.includes("LISTINGS_URL"), "Server-side listing retrieval is missing");
-assert(api.includes("api.openai.com/v1/responses"), "OpenAI Responses API call is missing");
+assert(api.includes("generativelanguage.googleapis.com/v1beta/models/"), "Gemini generateContent API call is missing");
+assert(api.includes('thinkingLevel: "LOW"'), "Gemini low-latency thinking setting is missing");
+assert(!api.includes("temperature:"), "Unsupported Gemini temperature setting remains");
 assert(!html.includes("sk-proj-") && !assistant.includes("sk-proj-"), "A private OpenAI key must never be shipped to the browser");
 const apiSyntax = api.replace("export default async function handler", "async function handler");
 new Function("process", apiSyntax);
@@ -74,7 +76,10 @@ assert(rules.rules.enquiries, "Enquiry rules are missing");
 assert(rules.rules.agentApplications, "Agent application rules are missing");
 
 const admin = readFileSync(new URL("../admin.html", import.meta.url), "utf8");
-assert(admin.includes("seed-demo-data"), "Admin demo seeder is missing");
+assert(admin.includes("seed-demo-agents"), "Admin demo agent seeder is missing");
+assert(admin.includes("seed-demo-properties"), "Admin demo property seeder is missing");
+assert(!html.includes("var demoAgents=["), "Fake agent records must not be hardcoded into the public website");
+assert(html.includes("site-loading") && html.includes("skeleton-card"), "Homepage loading skeletons are missing");
 assert((admin.match(/title:"/g) || []).length >= 10, "Ten sample properties are not defined");
 assert((admin.match(/name:"(?:Avery|Jordan|Taylor|Morgan)/g) || []).length >= 4, "Four sample agents are not defined");
 
