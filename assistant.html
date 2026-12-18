@@ -27,7 +27,7 @@ main{width:min(900px,calc(100% - 28px));margin:42px auto 60px}.intro{text-align:
 <main>
 <section class="intro"><div class="eyebrow">HAVEN INTELLIGENCE</div><h1>Your property journey,<br>with a little more clarity.</h1><p>Tell me what matters to you. Explore available Haven homes, compare options and get thoughtful guidance in everyday language.</p></section>
 <section class="panel" aria-label="Haven AI property chat">
-<div class="panel-head"><div class="avatar" aria-hidden="true">H</div><div class="head-copy"><b>Haven Property Advisor</b><small><span class="online"></span>AI assistant · Ready to help</small></div></div>
+<div class="panel-head"><div class="avatar" aria-hidden="true">H</div><div class="head-copy"><b>Haven Property Advisor</b><small id="assistant-status"><span class="online"></span>Connecting to Haven AI…</small></div></div>
 <div class="messages" id="messages" aria-live="polite"><div class="message bot"><p>Hello! I'm Haven's AI property advisor. What kind of home are you looking for? Share your location, budget, property type or must-have features, and I'll help you explore the options.</p></div></div>
 <div class="typing" id="typing">Haven is thinking…</div><div class="error" id="error" role="alert"></div>
 <div class="suggestions" id="suggestions"><button type="button">Find a family home</button><button type="button">Compare homes by budget</button><button type="button">Explore rental investments</button></div>
@@ -38,9 +38,10 @@ main{width:min(900px,calc(100% - 28px));margin:42px auto 60px}.intro{text-align:
 (()=>{const form=document.getElementById("chat-form"),input=document.getElementById("question"),messages=document.getElementById("messages"),send=document.getElementById("send"),typing=document.getElementById("typing"),error=document.getElementById("error"),suggestions=document.getElementById("suggestions");let history=[];
 function add(text,who){const el=document.createElement("div"),p=document.createElement("p");el.className="message "+who;p.textContent=text;el.appendChild(p);messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
 async function ask(value){const q=value.trim();if(!q||send.disabled)return;add(q,"user");history.push("Customer: "+q);input.value="";send.disabled=true;typing.style.display="block";error.style.display="none";suggestions.style.display="none";
-try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:history.slice(-6).join("\n").slice(-1800)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"I'm temporarily unavailable. Please try again shortly.");const answer=data.answer||"I couldn't prepare an answer just now. Please try again.";add(answer,"bot");history.push("Haven: "+answer)}
+try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(25000),body:JSON.stringify({question:history.slice(-6).join("\n").slice(-1800)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"I'm temporarily unavailable. Please try again shortly.");const answer=data.answer||"I couldn't prepare an answer just now. Please try again.";add(answer,"bot");history.push("Haven: "+answer)}
 catch(e){error.textContent=e.message||"Connection issue. Please try again.";error.style.display="block"}
 finally{typing.style.display="none";send.disabled=false;input.focus()}}
+fetch("/api/assistant",{method:"GET",cache:"no-store",signal:AbortSignal.timeout(5000)}).then(r=>r.json()).then(s=>{const status=document.getElementById("assistant-status");if(status)status.textContent=s.configured?"Google Gemini · API key detected":"Gemini API key is not configured in Vercel"}).catch(()=>{const status=document.getElementById("assistant-status");if(status)status.textContent="AI connection could not be checked"});
 form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});suggestions.addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
 })();
 </script>
