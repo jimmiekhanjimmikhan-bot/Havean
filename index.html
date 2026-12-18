@@ -348,7 +348,7 @@ target.innerHTML=agents.map(function(a,i){
 var name=safeText(a.name),photo=safeText(a.photo||a.photoURL||a.image||"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85");
 var role=safeText(a.role||"Real Estate Agent"),specialty=safeText(a.specialty||a.specialization||"Property Services"),experience=safeText(a.experience||"");
 var phone=safeText(a.phone||""),email=safeText(a.email||"");
-return '<article class="card agent rv d'+(i%3)+'"><div class="img"><img src="'+photo+'" alt="Portrait of '+name+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80\'"></div><h3>'+name+'</h3><p>'+role+'</p><span class="tag">'+specialty+'</span>'+(experience?'<span class="tag">'+experience+'</span>':'')+(phone?'<a class="m" href="tel:'+phone+'">Call agent</a>':'')+(email?'<a class="m" href="mailto:'+email+'">Email agent</a>':'')+'</article>'
+return '<article class="card agent rv d'+(i%3)+'"><div class="img"><img src="'+photo+'" alt="Portrait of '+name+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80\'"></div><h3>'+name+'</h3><p>'+role+'</p><span class="tag">'+specialty+'</span>'+(experience?'<span class="tag">'+experience+'</span>':'')+(a.demo?'<span class="tag">DEMO PROFILE</span>':'')+(phone?'<a class="m" href="tel:'+phone+'">Call agent</a>':'')+(email?'<a class="m" href="mailto:'+email+'">Email agent</a>':'')+'</article>'
 }).join("")||'<div class="empty-state">No agent profiles have been published yet. The Haven team can add verified agents through the management portal.</div>';
 }
 window.renderAgents=renderAgents;
@@ -446,9 +446,59 @@ try{
  if("requestIdleCallback" in window)window.requestIdleCallback(loadSecondaryData,{timeout:2500});else window.setTimeout(loadSecondaryData,1200);
 }catch(error){console.warn("Haven live services are temporarily unavailable.",error);if(window.havenSetProperties)window.havenSetProperties([],true);if(typeof window.renderAgents==="function")window.renderAgents([]);updateStatus("Live updates are temporarily unavailable.");window.havenMarkLoaded&&window.havenMarkLoaded("properties");window.havenMarkLoaded&&window.havenMarkLoaded("agents")}
 if(auth){
- window.HavenAuth={signup:async(name,email,password)=>{const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt:new Date().toISOString()});location.hash="profile";return cred.user},login:async(email,password)=>{const cred=await signInWithEmailAndPassword(auth,email,password);location.hash="profile";return cred.user},logout:()=>signOut(auth),updateName:async(name)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in again.");await updateProfile(u,{displayName:name});await update(ref(db,"users/"+u.uid),{name});window.havenSetUser({uid:u.uid,name,email:u.email,joined:u.metadata.creationTime||""})},enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}};
- window.havenSetUser=u=>{window.havenCurrentUser=u};
- onAuthStateChanged(auth,async u=>{if(u){const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};window.havenSetUser({uid:u.uid,name:p.name||u.displayName||"Haven member",email:u.email,joined:p.createdAt||u.metadata.creationTime||""})}else window.havenSetUser(null);if(window.havenRefreshRoute)window.havenRefreshRoute()});
+ const profileFor=async(u,fallbackName="Haven member")=>{
+  const profileRef=ref(db,"users/"+u.uid);
+  const snap=await get(profileRef);
+  let p=snap.val();
+  if(!p){
+   p={name:u.displayName||fallbackName,email:u.email||"",role:"customer",createdAt:u.metadata.creationTime||new Date().toISOString(),updatedAt:new Date().toISOString()};
+   await set(profileRef,p);
+  }else{
+   const patch={email:u.email||p.email||"",name:p.name||u.displayName||fallbackName,role:p.role||"customer"};
+   if(!p.name||!p.email||!p.role)await update(profileRef,patch);
+   p={...p,...patch};
+  }
+  return {uid:u.uid,name:p.name||u.displayName||fallbackName,email:u.email||p.email||"",joined:p.createdAt||u.metadata.creationTime||""};
+ };
+ window.HavenAuth={
+  signup:async(name,email,password)=>{
+   const cred=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(cred.user,{displayName:name});
+   const createdAt=new Date().toISOString();
+   await set(ref(db,"users/"+cred.user.uid),{name,email,role:"customer",createdAt,updatedAt:createdAt});
+   window.havenSetUser({uid:cred.user.uid,name,email,joined:createdAt});
+   location.hash="profile";
+   return cred.user;
+  },
+  login:async(email,password)=>{
+   const cred=await signInWithEmailAndPassword(auth,email,password);
+   const profile=await profileFor(cred.user);
+   window.havenSetUser(profile);
+   location.hash="profile";
+   return cred.user;
+  },
+  logout:()=>signOut(auth),
+  updateName:async(name)=>{
+   const u=auth.currentUser;if(!u)throw Error("Please sign in again.");
+   await updateProfile(u,{displayName:name});
+   await update(ref(db,"users/"+u.uid),{name,updatedAt:new Date().toISOString()});
+   const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};
+   window.havenSetUser({uid:u.uid,name,email:u.email,joined:p.createdAt||u.metadata.creationTime||""});
+  },
+  enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},
+  apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}
+ };
+ onAuthStateChanged(auth,async u=>{
+  if(!u){window.havenSetUser(null);if(window.havenRefreshRoute)window.havenRefreshRoute();return;}
+  try{
+   const profile=await profileFor(u);
+   window.havenSetUser(profile);
+  }catch(error){
+   console.warn("Haven profile sync failed; showing account details from Firebase Authentication.",error);
+   window.havenSetUser({uid:u.uid,name:u.displayName||"Haven member",email:u.email||"",joined:u.metadata.creationTime||""});
+  }
+  if(window.havenRefreshRoute)window.havenRefreshRoute();
+ });
 }
 </script>\n<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script src="/whatsapp.js" defer></script>\n</body>
