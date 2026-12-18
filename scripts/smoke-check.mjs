@@ -82,6 +82,7 @@ assert(!html.includes("var demoAgents=["), "Fake agent records must not be hardc
 assert(html.includes("site-loading") && html.includes("skeleton-card"), "Homepage loading skeletons are missing");
 assert(html.includes("window.havenSetProperties=function(items,failed)"), "Firebase listings are not assigned into the homepage property state");
 assert(html.includes("window.havenSetProperties(items,false)"), "Firebase property data is not passed to the public listing renderer");
+assert(!html.includes('onValue(ref(db,"enquiries")'), "Public homepage must not read the private enquiries collection");
 assert((admin.match(/title:"/g) || []).length >= 10, "Ten sample properties are not defined");
 assert((admin.match(/name:"(?:Avery|Jordan|Taylor|Morgan)/g) || []).length >= 4, "Four sample agents are not defined");
 
