@@ -16,5 +16,13 @@ service firebase.storage {
                    && request.resource.size < 5 * 1024 * 1024
                    && request.resource.contentType.matches('image/(jpeg|png|webp)');
     }
+    match /hero/{fileName} {
+      allow read: if true;
+      allow write: if isHavenAdmin()
+                   && ((request.resource.contentType.matches('image/(jpeg|png|webp)')
+                        && request.resource.size <= 5 * 1024 * 1024)
+                       || (request.resource.contentType.matches('video/(mp4|webm|ogg)')
+                           && request.resource.size <= 20 * 1024 * 1024));
+    }
   }
 }
