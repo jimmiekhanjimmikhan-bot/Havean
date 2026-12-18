@@ -386,14 +386,7 @@ function show(i){qi=i;qs.forEach(function(q,k){q.classList.toggle("on",k==i)});d
 dt.forEach(function(d,k){d.addEventListener("click",function(){show(k)})});var quoteTimer=window.matchMedia("(prefers-reduced-motion: reduce)").matches?null:setInterval(function(){show((qi+1)%qs.length)},6000);
 
 /* Sample listing explorer: client-side demo interactions, no backend dependency */
-var properties=[
-{id:"h01",title:"The Willow Residence",type:"House",area:"Northwood",price:485000,beds:4,baths:3,areaSize:"2,450 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",desc:"A light-filled family home with generous living spaces, a landscaped garden and a calm residential setting.",features:["Garden","Parking","Open-plan kitchen"]},
-{id:"h02",title:"The Glasshouse Apartment",type:"Apartment",area:"Central District",price:315000,beds:2,baths:2,areaSize:"1,180 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",desc:"A refined city apartment with clean lines, warm finishes and easy access to everyday essentials.",features:["Balcony","Concierge","City views"]},
-{id:"h03",title:"Olive Grove Villa",type:"Villa",area:"West Ridge",price:795000,beds:5,baths:4,areaSize:"3,600 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85",desc:"A contemporary villa designed around indoor-outdoor living, with generous entertaining spaces.",features:["Pool","Garden","Double garage"]},
-{id:"h04",title:"The Courtyard House",type:"House",area:"Old Quarter",price:399000,beds:3,baths:2,areaSize:"1,940 sq ft",status:"New listing",img:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",desc:"A welcoming home with a private courtyard, thoughtful storage and character throughout.",features:["Courtyard","Renovated","Walkable area"]},
-{id:"h05",title:"Parkside Penthouse",type:"Apartment",area:"Park Avenue",price:625000,beds:3,baths:3,areaSize:"2,100 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",desc:"A bright top-floor residence with a generous terrace and open views across the neighbourhood.",features:["Terrace","Lift","Park views"]},
-{id:"h06",title:"Cedar Lane Retreat",type:"House",area:"Maple Grove",price:540000,beds:4,baths:3,areaSize:"2,700 sq ft",status:"For sale",img:"https://images.unsplash.com/photo-1600585154526-990dceb4db0d?auto=format&fit=crop&w=1200&q=85",desc:"A peaceful home with flexible family spaces, mature planting and a practical modern layout.",features:["Garden","Home office","Garage"]}
-];
+var properties=[];
 function money(n,currency){return (currency||"USD")+" "+Number(n||0).toLocaleString("en-US")}
 function savedHomes(){try{return JSON.parse(localStorage.getItem("haven_saved")||"[]")}catch(e){return []}}
 function saveHome(id){var a=savedHomes();a=a.includes(id)?a.filter(x=>x!==id):a.concat(id);try{localStorage.setItem("haven_saved",JSON.stringify(a))}catch(e){};renderProperties()}
@@ -439,15 +432,14 @@ try{
  function updateStatus(message){const el=document.getElementById("stats-status");if(el)el.textContent=message}
  function updateCatalog(){
   const raw=liveProperties;
-  const items=Object.keys(raw).map(id=>{const p=raw[id]||{};return{id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],monthlyRent:Number(p.monthlyRent||0),schoolDistanceKm:Number(p.schoolDistanceKm??99),rentalYield:Number(p.rentalYield||0),demo:!!p.demo,featured:!!p.featured,active:p.active!==false}}).filter(p=>p.active);
+  const items=Object.keys(raw).map(id=>{const p=raw[id]||{};return{id,title:p.title||"Property",type:p.type||"House",area:p.location||"",price:Number(p.price||0),currency:p.currency||"USD",beds:Number(p.beds||0),baths:Number(p.baths||0),areaSize:p.size||"",status:p.status||"For sale",img:p.image||"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",desc:p.description||"",features:Array.isArray(p.features)?p.features:[],monthlyRent:Number(p.monthlyRent||0),schoolDistanceKm:Number(p.schoolDistanceKm??99),rentalYield:Number(p.rentalYield||0),demo:!!p.demo,featured:!!p.featured,active:p.active!==false}}).filter(p=>p.active);
   updateStat("live-property-count",items.length);
   const areas=new Set(items.map(p=>p.area.trim()).filter(Boolean));updateStat("live-market-count",areas.size);
-  if(items.some(p=>p.img)){
-   const display=items.filter(p=>p.img);
-   window.properties=display;
+  {
+   window.properties=items;
    if(catalogEnabled)window.properties.sort((a,b)=>Number(b.featured)-Number(a.featured));
    window.renderProperties();
-   const note=document.getElementById("listing-note");if(note)note.textContent="Explore the latest homes published by Haven.";
+   const note=document.getElementById("listing-note");if(note)note.textContent=items.length?"Explore the latest homes published by Haven.":"No properties have been published yet. Please check back soon.";
   }
   updateStatus("Latest updates · Refreshes automatically.");
  }
