@@ -1,7 +1,9 @@
 // Haven AI endpoint powered by Google Gemini.
 // Property records and provider credentials stay server-side.
 const LISTINGS_URL = "https://havean-74940-default-rtdb.firebaseio.com/properties.json";
-const GEMINI_MODEL = "gemini-3.8-flash"; // Verified current Gemini Developer API model ID.
+const GEMINI_MODEL = "gemini-3.8-flash";
+const LISTINGS_TIMEOUT_MS = 5000;
+const GEMINI_TIMEOUT_MS = 20000;
 
 export default async function handler(req, res) {
   if (req.method === "GET") {
@@ -28,7 +30,8 @@ export default async function handler(req, res) {
 
   try {
     const listingsResponse = await fetch(LISTINGS_URL, {
-      headers: { Accept: "application/json" }
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(LISTINGS_TIMEOUT_MS)
     });
     if (!listingsResponse.ok) throw new Error("Listings are temporarily unavailable.");
 
@@ -50,7 +53,7 @@ export default async function handler(req, res) {
       estimatedGrossRentalYieldPercent: Number(p?.rentalYield || 0),
       demo: Boolean(p?.demo),
       status: String(p?.status || "For sale").slice(0, 40)
-    })).filter(p => p.title && raw[p.id]?.active !== false).slice(0, 100);
+    })).filter(p => p.title && raw[p.id]?.active !== false).sort((a,b)=>Number(Boolean(raw[b.id]?.featured))-Number(Boolean(raw[a.id]?.featured))).slice(0, 50);
 
     const systemInstruction = [
       "You are Haven Realty's intelligent property advisor.",
@@ -86,10 +89,11 @@ export default async function handler(req, res) {
             }]
           }],
           generationConfig: {
-            temperature: 0.35,
+            thinkingConfig: { thinkingLevel: "LOW" },
             maxOutputTokens: 1100
           }
-        })
+        }),
+        signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS)
       }
     );
 
@@ -97,9 +101,11 @@ export default async function handler(req, res) {
     if (!upstream.ok) {
       const message = result?.error?.message || "The Gemini service returned an error.";
       console.error("Gemini API error:", upstream.status, message);
-      const friendly = upstream.status === 400 || upstream.status === 401
-        ? "Gemini rejected the API key or request. Check that GEMINI_API_KEY is a valid Gemini Developer API key."
-        : upstream.status === 403
+      const friendly = upstream.status === 400
+        ? "Gemini rejected the request format or settings. Check the latest Vercel function logs for details."
+        : upstream.status === 401
+          ? "Gemini API key was rejected. Check that GEMINI_API_KEY is copied correctly in Vercel."
+          : upstream.status === 403
           ? "Gemini access is blocked. Check API restrictions, billing and Gemini API access for this key."
           : upstream.status === 404
             ? "The selected Gemini model or API endpoint was not found. Check the model configuration."
@@ -122,6 +128,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ answer });
   } catch (error) {
     console.error("Haven assistant error:", error);
+    if (error?.name === "TimeoutError" || error?.name === "AbortError") return res.status(504).json({ error: "Haven AI took too long to respond. Please try again." });
     return res.status(502).json({
       error: "Haven could not reach the latest listings or AI service. Please try again shortly."
     });
