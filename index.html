@@ -203,7 +203,7 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 .join-form{display:grid;gap:4px}
 .join-form .btn{margin-top:16px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.quote blockquote{transition:none}.dots button.dot{transition:none}}
-\n/* Agent directory portraits */\n.agent .img{aspect-ratio:4/4.5;background:var(--ln)}\n.agent .img img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}\n.agent p{margin:8px 20px 0}\n.agent .tag{margin-top:10px}\n</style>
+\n/* Agent directory portraits */\n.agent .img{aspect-ratio:4/4.5;background:var(--ln)}\n.agent .img img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}\n.agent p{margin:8px 20px 0}\n.agent .tag{margin-top:10px}\n.profile-avatar{overflow:hidden;background:linear-gradient(135deg,#174b3e,#d9a441)}.profile-upload{display:inline-block;margin:4px 0 12px;cursor:pointer}.profile-saved{margin-top:32px;padding-top:24px;border-top:1px solid var(--ln)}.profile-saved h2{font-size:1.5rem}.profile-saved .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.profile-saved .related-grid{grid-template-columns:1fr}}\n</style>
 </head>
 <body>
 <div id="site-loading" class="site-loading" role="status" aria-label="Loading Haven"><span></span></div>
@@ -283,9 +283,9 @@ input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var
 <div class="view" id="v-signup"><div class="form"><h2>Create your Haven account</h2><p>Create an account to manage your profile and send enquiries to the Haven team.</p><form id="signup-form"><label for="signup-name">Full name</label><input id="signup-name" autocomplete="name" required maxlength="100"><label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" required><label for="signup-password">Password (at least 6 characters)</label><input id="signup-password" type="password" autocomplete="new-password" minlength="6" required><button class="btn" type="submit">Create account</button><div class="msg" id="sm" role="status" aria-live="polite"></div></form><div class="sw">Already have an account? <a href="#login">Sign in</a></div><div class="sw"><a href="#home">Return to Haven</a></div></div></div>
 
 <div class="view" id="v-profile"><div class="pf">
-<div class="box" style="text-align:center"><div class="av" id="pa"></div><h3 id="pn"></h3><p id="pe"></p><br><button class="btn o" onclick="logout()">Sign Out</button></div>
+<div class="box profile-card" style="text-align:center"><div class="av profile-avatar" id="pa" aria-label="Profile picture"></div><h3 id="pn"></h3><p id="pe"></p><label class="btn o profile-upload" for="profile-photo">Change profile photo</label><input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden><p class="demo-note">JPG, PNG or WebP · Maximum 5 MB</p><div class="msg" id="photo-status" role="status"></div><button class="btn o" onclick="logout()">Sign Out</button></div>
 <div class="box"><h2>Your profile</h2><div id="pr"></div>
-<br><label>Update name</label><input id="un"><button class="btn" style="margin-top:16px" onclick="upd()">Save changes</button><div class="msg" id="um" style="color:var(--ac)"></div></div></div></div>
+<br><label for="un">Full name</label><input id="un" autocomplete="name"><label for="uphone">Phone number</label><input id="uphone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"><button class="btn" style="margin-top:16px" onclick="upd()">Save changes</button><div class="msg" id="um" style="color:var(--ac)"></div><section class="profile-saved"><h2>Saved properties</h2><div id="profile-saved-list" class="related-grid"></div></section></div></div></div>
 
 <div class="view" id="v-design">
 <section class="ph"><div class="wrap"><p style="color:var(--ac);font-weight:800;letter-spacing:.14em">MAKE IT YOURS</p><h1>Design Your Custom Home</h1><p>Share your vision, explore the location and let Haven help you plan the next step.</p></div></section>
@@ -359,12 +359,13 @@ function $(i){return document.getElementById(i)}
 function signup(){if(!window.HavenAuth){$("sm").textContent="Authentication is still connecting.";return}window.HavenAuth.signup($("signup-name").value.trim(),$("signup-email").value.trim(),$("signup-password").value).catch(e=>$("sm").textContent=e.message)}
 function login(){if(!window.HavenAuth){$("lm").textContent="Authentication is still connecting.";return}window.HavenAuth.login($("login-email").value.trim(),$("login-password").value).catch(e=>$("lm").textContent=e.message)}
 function logout(){if(window.HavenAuth)window.HavenAuth.logout();location.hash="home"}
-function upd(){var u=user(),n=$("un").value.trim();if(!u||!n)return;if(window.HavenAuth)window.HavenAuth.updateName(n).then(()=>$("um").textContent="Profile updated.").catch(e=>$("um").textContent=e.message)}
+function upd(){var u=user(),n=$("un").value.trim(),phone=$("uphone").value.trim();if(!u||!n)return;if(window.HavenAuth)window.HavenAuth.updateProfileDetails(n,phone).then(()=>$("um").textContent="Profile updated successfully.").catch(e=>$("um").textContent=e.message)}
+$("profile-photo").addEventListener("change",async function(){var file=this.files&&this.files[0],status=$("photo-status");if(!file)return;if(!user()||!window.HavenAuth){status.textContent="Please sign in again.";return}if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>5*1024*1024){status.textContent="Choose a JPG, PNG or WebP image under 5 MB.";this.value="";return}status.textContent="Uploading your photo…";this.disabled=true;try{await window.HavenAuth.uploadPhoto(file);status.textContent="Profile photo updated."}catch(e){status.textContent="Photo upload failed: "+e.message}finally{this.disabled=false;this.value=""}});
 function jsub(){var f=$("join-form");if(!f.reportValidity())return;if(!user()){$("jm").textContent="Please sign in before submitting.";location.hash="signup";return}if(window.HavenAuth)window.HavenAuth.apply({name:$("jn").value.trim(),email:$("je").value.trim(),experience:$("jexp").value}).then(()=>$("jm").textContent="Application sent to the Haven team.").catch(e=>$("jm").textContent=e.message)}
 function render(){var u=user(),d=u;
 $("auth").innerHTML=d?'<a class="btn o" href="#profile">'+safeText((d.name||"Haven member").split(" ")[0])+'</a>':'<a class="l" href="#login" style="margin-right:14px">Sign In</a><a class="btn" href="#signup">Sign Up</a>';
-if(d){$("pa").textContent=(d.name||"H")[0].toUpperCase();$("pn").textContent=d.name||"Haven member";$("pe").textContent=d.email||"";$("un").value=d.name||"";
-$("pr").innerHTML='<div class="row"><span>Name</span><b>'+safeText(d.name||"Haven member")+'</b></div><div class="row"><span>Email</span><b>'+safeText(d.email||"")+'</b></div><div class="row"><span>Member since</span><b>'+safeText(d.joined||"—")+'</b></div><div class="row"><span>Saved homes</span><b>'+savedHomes().length+'</b></div>'}}
+if(d){var avatar=$("pa");if(d.photoURL){avatar.innerHTML='<img src="'+safeText(d.photoURL)+'" alt="Your profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'}else{avatar.textContent=(d.name||"H")[0].toUpperCase()}$("pn").textContent=d.name||"Haven member";$("pe").textContent=d.email||"";$("un").value=d.name||"";$("uphone").value=d.phone||"";
+$("pr").innerHTML='<div class="row"><span>Name</span><b>'+safeText(d.name||"Haven member")+'</b></div><div class="row"><span>Email</span><b>'+safeText(d.email||"")+'</b></div><div class="row"><span>Phone</span><b>'+safeText(d.phone||"Not added")+'</b></div><div class="row"><span>Member since</span><b>'+safeText(d.joined||"—")+'</b></div><div class="row"><span>Saved homes</span><b>'+savedHomes().length+'</b></div>';var saved=properties.filter(function(p){return savedHomes().includes(p.id)});$("profile-saved-list").innerHTML=saved.length?saved.map(function(p){return '<article class="related-card"><img src="'+safeText(p.img)+'" alt="'+safeText(p.title)+'" loading="lazy"><h3>'+safeText(p.title)+'</h3><p>'+safeText(p.area)+'</p><button class="btn" type="button" onclick="openProperty(\''+safeText(p.id)+'\')">View property</button></article>'}).join(""):'<p class="demo-note">Your favourite homes will appear here when you save a property.</p>'}}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var b=e.target.querySelector("[data-n]");if(b)count(b)}})},{threshold:.15}):null;
 if(!io)document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});
 function count(b){var t=+b.dataset.n,s=0,st=Math.max(1,Math.ceil(t/40)),iv=setInterval(function(){s=Math.min(t,s+st);b.textContent=s.toLocaleString();if(s>=t)clearInterval(iv)},25)}
@@ -415,12 +416,13 @@ renderProperties();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getDatabase, ref, onValue, get, set, update, push } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyAG4zQ_tn3KQJcEu5s2hbcXD2Vhmm8rZDA",authDomain:"havean-74940.firebaseapp.com",databaseURL:"https://havean-74940-default-rtdb.firebaseio.com",projectId:"havean-74940",storageBucket:"havean-74940.firebasestorage.app",messagingSenderId:"678291515137",appId:"1:678291515137:web:21399e66e98fa01f361d00",measurementId:"G-X6TQNHFN6Q"};
-let app,db,auth;
+let app,db,auth,storage;
 try{
- app=initializeApp(firebaseConfig);db=getDatabase(app);auth=getAuth(app);
+ app=initializeApp(firebaseConfig);db=getDatabase(app);auth=getAuth(app);storage=getStorage(app);
  const heroDb=getFirestore(app);getDoc(doc(heroDb,"settings","hero")).then(snap=>{if(!snap.exists())return;const hero=snap.data()||{},heading=document.getElementById("hero-heading"),subheading=document.getElementById("hero-subheading"),button=document.getElementById("hero-button"),media=document.getElementById("hero-media");if(hero.heading&&heading)heading.textContent=hero.heading;if(hero.subheading&&subheading)subheading.textContent=hero.subheading;if(hero.buttonText&&button)button.textContent=hero.buttonText;if(hero.videoUrl||hero.imageUrl){const el=document.createElement(hero.videoUrl?"video":"img");el.className="hero-media";if(hero.videoUrl){el.src=hero.videoUrl;el.autoplay=true;el.muted=true;el.loop=true;el.playsInline=true;el.setAttribute("playsinline","");el.setAttribute("muted","");el.setAttribute("autoplay","");el.setAttribute("loop","")}else{el.src=hero.imageUrl;el.alt="";}media.replaceChildren(el);document.querySelector("#v-home .hero")?.classList.add("has-custom-media");el.addEventListener("error",()=>{el.remove();document.querySelector("#v-home .hero")?.classList.remove("has-custom-media")},{once:true})}}).catch(err=>console.warn("Using the default Haven hero.",err));
  let liveProperties={},catalogEnabled=false;
  function updateStat(id,value){const el=document.getElementById(id);if(el){el.textContent=String(value);el.classList.remove("is-loading")}}
@@ -458,7 +460,7 @@ if(auth){
    if(!p.name||!p.email||!p.role)await update(profileRef,patch);
    p={...p,...patch};
   }
-  return {uid:u.uid,name:p.name||u.displayName||fallbackName,email:u.email||p.email||"",joined:p.createdAt||u.metadata.creationTime||""};
+  return {uid:u.uid,name:p.name||u.displayName||fallbackName,email:u.email||p.email||"",phone:p.phone||"",photoURL:p.photoURL||u.photoURL||"",joined:p.createdAt||u.metadata.creationTime||""};
  };
  window.HavenAuth={
   signup:async(name,email,password)=>{
@@ -478,12 +480,23 @@ if(auth){
    return cred.user;
   },
   logout:()=>signOut(auth),
-  updateName:async(name)=>{
+  updateProfileDetails:async(name,phone)=>{
    const u=auth.currentUser;if(!u)throw Error("Please sign in again.");
    await updateProfile(u,{displayName:name});
-   await update(ref(db,"users/"+u.uid),{name,updatedAt:new Date().toISOString()});
+   await update(ref(db,"users/"+u.uid),{name,phone:phone||"",updatedAt:new Date().toISOString()});
    const s=await get(ref(db,"users/"+u.uid)),p=s.val()||{};
-   window.havenSetUser({uid:u.uid,name,email:u.email,joined:p.createdAt||u.metadata.creationTime||""});
+   window.havenSetUser({uid:u.uid,name,email:u.email,phone:phone||"",photoURL:p.photoURL||u.photoURL||"",joined:p.createdAt||u.metadata.creationTime||""});
+  },
+  uploadPhoto:async(file)=>{
+   const u=auth.currentUser;if(!u)throw Error("Please sign in again.");
+   const path="users/"+u.uid+"/profile-"+Date.now()+"."+file.type.split("/")[1];
+   const uploaded=await uploadBytes(storageRef(storage,path),file,{contentType:file.type});
+   const photoURL=await getDownloadURL(uploaded.ref);
+   await update(ref(db,"users/"+u.uid),{photoURL,updatedAt:new Date().toISOString()});
+   await updateProfile(u,{photoURL});
+   const snap=await get(ref(db,"users/"+u.uid)),p=snap.val()||{};
+   window.havenSetUser({uid:u.uid,name:p.name||u.displayName||"Haven member",email:u.email||"",phone:p.phone||"",photoURL,joined:p.createdAt||u.metadata.creationTime||""});
+   route();
   },
   enquiry:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in to send an enquiry.");await push(ref(db,"enquiries"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})},
   apply:async(data)=>{const u=auth.currentUser;if(!u)throw Error("Please sign in first.");await push(ref(db,"agentApplications"),{...data,uid:u.uid,status:"New",createdAt:new Date().toISOString()})}
